@@ -1,2293 +1,864 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <title>Momentos Snacks – Punto de Venta</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#23170f">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Momentos Snacks">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'media',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Playfair Display', 'Georgia', 'serif'],
-          },
-          colors: {
-            cafe: {
-              950: '#140d08',
-              900: '#23170f',
-              800: '#362418',
-              700: '#523826',
-              600: '#8a5a14',
-              500: '#b87d24',
-              200: '#ebd8b7',
-              100: '#f5ead6',
-              50: '#fcf8f2',
-            },
-            gold: {
-              400: '#e9c985',
-              500: '#d4af37',
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Dental Studio | Odontología Estética y Asistente IA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        sapphire: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#b89426',
+                        }
+                    }
+                }
             }
-          }
         }
-      }
-    }
-  </script>
-  <style>
-    html {
-      font-size: clamp(14px, 0.35vw + 13px, 16px);
-      -webkit-tap-highlight-color: transparent;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes popIn {
-      0% { transform: scale(0.95); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    .animate-pop { animation: popIn 0.18s ease-out forwards; }
-    @media print {
-      body * { visibility: hidden !important; }
-      #printArea, #printArea * { visibility: visible !important; }
-      #printArea {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 58mm;
-        padding: 4mm;
-        background: #fff !important;
-        color: #000 !important;
-        font-family: 'Courier New', Courier, monospace;
-        font-size: 12px;
-        line-height: 1.35;
-      }
-    }
-  </style>
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Glassmorphism Navbar */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        /* Animaciones de Scroll (Fade In Up) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Botón Flotante Pulse */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 0.7; }
+            70% { transform: scale(1.25); opacity: 0; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+        .pulse-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #0284c7;
+            z-index: -1;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        /* Scrollbar personalizada para el chat */
+        .chat-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        /* Typing indicator animation */
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
 </head>
-<body class="bg-cafe-50 text-cafe-900 dark:bg-cafe-950 dark:text-stone-100 min-h-screen flex flex-col selection:bg-cafe-600 selection:text-white overflow-x-hidden">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sapphire-600 selection:text-white">
 
-  <!-- ENCABEZADO SUPERIOR -->
-  <header class="bg-cafe-900 text-white border-b-2 border-gold-400 sticky top-0 z-30 shadow-md">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 pt-2.5 sm:pt-3 pb-2">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-        <div class="flex items-baseline gap-2">
-          <span class="text-[10px] sm:text-xs font-bold tracking-[0.35em] text-gold-400 uppercase">✦ Momentos</span>
-          <h1 class="font-serif italic text-xl sm:text-2xl md:text-3xl font-bold text-white leading-none">Snacks</h1>
-        </div>
-
-        <!-- Estado de horario Tepic, Aviso órdenes listas para mesero, Botón Vista Chef y Guía -->
-        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-          <div id="clockPill" class="text-[11px] sm:text-xs font-medium px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-cafe-800 border border-cafe-700 text-gold-400 flex items-center gap-1.5 sm:gap-2 shadow-inner">
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span>Cargando hora...</span>
-          </div>
-          <button id="readyOrdersBtn" onclick="openReadyOrdersModal()" class="hidden text-[11px] sm:text-xs font-extrabold px-3 py-1 sm:py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 shadow cursor-pointer animate-bounce" title="Órdenes marcadas como listas por el Chef">
-            <span>🔔</span><span>Listas</span><span id="readyOrdersBadge" class="px-1.5 py-0.2 rounded-full bg-cafe-950 text-gold-400 text-[10px]">0</span>
-          </button>
-          <button onclick="openChefNewTab()" class="text-[11px] sm:text-xs font-extrabold px-3 py-1 sm:py-1.5 rounded-full bg-amber-500 hover:bg-amber-400 text-cafe-950 transition flex items-center gap-1.5 shadow cursor-pointer" title="Abrir pantalla de órdenes para el Chef en una pestaña nueva">
-            <span>👨‍🍳</span><span>Vista Chef</span><span id="chefBadgeHeader" class="hidden px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px]">0</span>
-          </button>
-          <button onclick="openHelpModal()" class="text-[11px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-cafe-700 hover:bg-cafe-600 text-white transition flex items-center gap-1" title="Guía rápida para meseros">
-            <span>❓</span><span class="hidden sm:inline">Guía Meseros</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Navegación Principal -->
-      <nav id="nav" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></nav>
-    </div>
-  </header>
-
-  <!-- BANNER DE NOTIFICACIÓN CUANDO EL CHEF MARCA UNA ORDEN LISTA -->
-  <div id="waiterAlertBanner" class="fixed top-20 right-3 sm:right-5 left-3 sm:left-auto sm:w-96 z-40 hidden flex-col gap-2"></div>
-
-  <!-- CONTENIDO PRINCIPAL -->
-  <main id="app" class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-4 sm:py-5 pb-28 lg:pb-10"></main>
-
-  <!-- CONTENEDOR DE MODALES -->
-  <div id="ovbox"></div>
-
-  <!-- BARRA FLOTANTE INFERIOR EN MÓVIL/TABLET PARA VER TICKET -->
-  <div id="bar"></div>
-
-  <!-- NOTIFICACIÓN TOAST -->
-  <div id="toast" class="fixed left-1/2 bottom-24 lg:bottom-8 -translate-x-1/2 bg-cafe-900 text-gold-400 border border-gold-400/40 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-200 z-50 whitespace-nowrap"></div>
-
-  <!-- ÁREA OCULTA PARA IMPRESIÓN DIRECTA DE TICKET -->
-  <div id="printArea" class="hidden print:block"></div>
-
-<script>
-// ============================================================================
-// CONFIGURACIÓN DE BASE DE DATOS EN GOOGLE SHEETS
-// ============================================================================
-const API_URL = 'https://script.google.com/macros/s/AKfycbw6M2hvdKdgAeBjeZGK-zPuBqmsHeKkKnUODCsCDJshNoYSayFEQ_gm7jkhH2HkX8fz/exec';
-
-const K = 'momentos_v6';
-const SEC = {
-  cafe: { label: 'Cafetería', icon: '☕', desc: 'Bebidas calientes, frías y frappés' },
-  snacks: { label: 'Snacks y Comida', icon: '🧇', desc: 'Crepas, waffles, elotes, fresas y más' }
-};
-const PAY = [
-  { id: 'Efectivo', icon: '💵', label: 'Efectivo' },
-  { id: 'Tarjeta', icon: '💳', label: 'Tarjeta' },
-  { id: 'Transferencia', icon: '📱', label: 'Transferencia' }
-];
-const FL = {
-  sabor: ['Caramelo', 'Vainilla', 'Avellana', 'Crema irlandesa'],
-  chai: ['Clásico', 'Coco', 'Guayaba', 'Vainilla', 'Golden milk']
-};
-
-const QUICK_NOTES = [
-  'Con fresa', 'Con plátano', 'Con Nutella', 'Con Lechera',
-  'Sin crema', 'Sin cebolla', 'Extra queso', 'Para llevar'
-];
-
-// Banco de imágenes por producto y respaldo por categoría
-const PROD_IMGS = {
-  'Americano': 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80',
-  'Cappuccino': 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=500&q=80',
-  'Cappuccino con sabor': 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=500&q=80',
-  'Latte': 'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=500&q=80',
-  'Latte con sabor': 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&q=80',
-  'Moka': 'https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=500&q=80',
-  'Tisana': 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=500&q=80',
-  'Chocolate': 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=500&q=80',
-  'Chai': 'https://images.unsplash.com/photo-1563822249548-9a72b6353cd1?auto=format&fit=crop&w=500&q=80',
-  'Matcha latte': 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=500&q=80',
-  'Taro': 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=500&q=80',
-  'Frappé clásico': 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80',
-  'Frappé con sabor': 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80',
-  'Crepa Clásica': 'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=500&q=80',
-  'Crepa Lotus': 'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=500&q=80',
-  'Crepa Habbibi': 'https://images.unsplash.com/photo-1504308805006-0f7a5f1f0f71?auto=format&fit=crop&w=500&q=80',
-  'Crepa Roché': 'https://images.unsplash.com/photo-1515467837915-15c4777cd46a?auto=format&fit=crop&w=500&q=80',
-  'Crepa Morita': 'https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=500&q=80',
-  'Mini hot cakes': 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=500&q=80',
-  'Waffle Clásico': 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=500&q=80',
-  'Waffle Del huerto': 'https://images.unsplash.com/photo-1504400739660-22ebeb14f00a?auto=format&fit=crop&w=500&q=80',
-  'Waffle Habbibi': 'https://images.unsplash.com/photo-1598214886806-c87b84b7078b?auto=format&fit=crop&w=500&q=80',
-  'Waffle Lotus': 'https://images.unsplash.com/photo-1558584724-0e4d32ca55a4?auto=format&fit=crop&w=500&q=80',
-  'Croissant Magnum': 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=80',
-  'Croissant Kinder': 'https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=500&q=80',
-  'Croissant Roché': 'https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=500&q=80',
-  'Fresas Dubái': 'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=500&q=80',
-  'Fresas con crema': 'https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?auto=format&fit=crop&w=500&q=80',
-  'Plátano frito': 'https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=500&q=80',
-  'Biónico': 'https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=500&q=80',
-  'Extra cheesecake': 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=500&q=80',
-  'Extra brownie': 'https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=500&q=80',
-  'Fruta extra': 'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=500&q=80',
-  'Crepa Toscana': 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80',
-  'Crepa Honolulú': 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80',
-  'Crepa Campireña': 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=500&q=80',
-  'Crepa Portobello': 'https://images.unsplash.com/photo-1506354666786-959d6d497f1a?auto=format&fit=crop&w=500&q=80',
-  'Crepa Marina': 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=500&q=80',
-  'Vaso de elote': 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=500&q=80',
-  'Charola chica': 'https://images.unsplash.com/photo-1613514785940-daed07799d9b?auto=format&fit=crop&w=500&q=80',
-  'Charola jumbo': 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=500&q=80',
-  'Tostielotes': 'https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=500&q=80',
-  'Croissant salado': 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80',
-  'Papas locas': 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=80',
-  'Salchipulpos': 'https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=500&q=80',
-  'Coca-Cola 600 ml': 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&q=80',
-  'Agua': 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=500&q=80'
-};
-
-const CAT_FALLBACK = {
-  'Café': 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&q=80',
-  'Chocolate y tés': 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=500&q=80',
-  'Frappés': 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80',
-  'Crepas': 'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=500&q=80',
-  'Mini hot cakes': 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=500&q=80',
-  'Waffles': 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=500&q=80',
-  'Croissants': 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=80',
-  'Croissant': 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80',
-  'Fresas y clásicos': 'https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?auto=format&fit=crop&w=500&q=80',
-  'Extras': 'https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=500&q=80',
-  'Elotes': 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=500&q=80',
-  'Botanas': 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=80',
-  'Bebidas': 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&q=80'
-};
-
-function getProdImg(p) {
-  if (p.img && p.img.startsWith('http')) return p.img;
-  if (PROD_IMGS[p.n]) return PROD_IMGS[p.n];
-  if (CAT_FALLBACK[p.cat]) return CAT_FALLBACK[p.cat];
-  return p.sec === 'cafe' ? CAT_FALLBACK['Café'] : CAT_FALLBACK['Crepas'];
-}
-
-let _n = 0;
-const P = (sec, sub, cat, n, v, o = {}) => ({
-  id: 'p' + (++_n), sec, sub, cat, n,
-  d: o.d || '', tag: o.tag || '', fl: o.fl || null,
-  img: o.img || PROD_IMGS[n] || '',
-  v: Array.isArray(v) ? v : [{ n: '', p: v }]
-});
-const DR = (cat, n, c, f, fr, fl) => {
-  const v = [];
-  if (c != null) v.push({ n: 'Caliente', p: c });
-  if (f != null) v.push({ n: 'Fría', p: f });
-  if (fr != null) v.push({ n: 'Frappé', p: fr });
-  return P('cafe', '', cat, n, v, { fl, img: PROD_IMGS[n] || '' });
-};
-
-function fresh() {
-  _n = 0;
-  const U = 'Queso Philadelphia', DU = 'Dulces', SL = 'Salados';
-  const S1 = (c, n, p, d, o) => P('snacks', DU, c, n, p, { d, ...o });
-  return {
-    sales: [],
-    chefOrders: [],
-    products: [
-      DR('Café', 'Americano', 35, 40, null),
-      DR('Café', 'Cappuccino', 45, 50, null),
-      DR('Café', 'Cappuccino con sabor', 60, 65, null, 'sabor'),
-      DR('Café', 'Latte', 45, 50, null),
-      DR('Café', 'Latte con sabor', 60, 65, null, 'sabor'),
-      DR('Café', 'Moka', 50, 55, 70),
-      DR('Chocolate y tés', 'Tisana', 40, 45, null),
-      DR('Chocolate y tés', 'Chocolate', 45, 50, null),
-      DR('Chocolate y tés', 'Chai', 60, 65, 65, 'chai'),
-      DR('Chocolate y tés', 'Matcha latte', 60, 70, 70),
-      DR('Chocolate y tés', 'Taro', 60, 70, 70),
-      DR('Frappés', 'Frappé clásico', null, null, 60),
-      DR('Frappés', 'Frappé con sabor', null, null, 70, 'sabor'),
-      S1('Crepas', 'Crepa Clásica', 79, '1 fruta a elegir, 3 toppings, 2 untables y bola de nieve'),
-      S1('Crepas', 'Crepa Lotus', 110, '1 fruta a elegir, queso Philadelphia, crema Lotus y galleta Lotus'),
-      S1('Crepas', 'Crepa Habbibi', 130, '100 g de fresa, crema de pistache, chocolate semiamargo y kataifi', { tag: 'Estilo Dubái' }),
-      S1('Crepas', 'Crepa Roché', 95, '100 g de fresa, Nutella, nuez y Ferrero Rocher'),
-      S1('Crepas', 'Crepa Morita', 90, '100 g de frutos rojos, queso Philadelphia y mermelada de zarzamora'),
-      S1('Mini hot cakes', 'Mini hot cakes', [{ n: '10 pzas', p: 45 }, { n: '24 pzas', p: 80 }, { n: '36 pzas', p: 110 }], '1 fruta, 2 untables y 3 toppings'),
-      S1('Waffles', 'Waffle Clásico', 85, '1 fruta a elegir, 3 toppings, 2 untables y bola de nieve'),
-      S1('Waffles', 'Waffle Del huerto', 95, 'Fresa, kiwi, durazno, plátano, 2 untables y 3 toppings'),
-      S1('Waffles', 'Waffle Habbibi', 130, 'Fresa, crema de pistache, chocolate semiamargo y kataifi', { tag: 'Estilo Dubái' }),
-      S1('Waffles', 'Waffle Lotus', 120, '1 fruta a elegir, queso Philadelphia, crema Lotus y galleta Lotus'),
-      S1('Croissants', 'Croissant Magnum', 80, 'Paleta Magnum, fresa, Nutella y chantilly'),
-      S1('Croissants', 'Croissant Kinder', 75, 'Barra de Kinder Bueno, fresa, Nutella y chantilly'),
-      S1('Croissants', 'Croissant Roché', 75, 'Ferrero Rocher, fresa, Nutella y chantilly'),
-      S1('Fresas y clásicos', 'Fresas Dubái', 100, 'Vaso de 12 oz, chocolate semiamargo, crema de pistache y pistache', { tag: 'Estilo Dubái' }),
-      S1('Fresas y clásicos', 'Fresas con crema', 50, 'Vaso de 12 oz, 2 untables y 3 toppings'),
-      S1('Fresas y clásicos', 'Plátano frito', 45, U + ', 1 untable y 1 topping'),
-      S1('Fresas y clásicos', 'Biónico', 50, 'Fresa, manzana, plátano, papaya, yogurt y granola'),
-      S1('Extras', 'Extra cheesecake', 40, 'Para fresas con crema'),
-      S1('Extras', 'Extra brownie', 40, 'Para fresas con crema'),
-      S1('Extras', 'Fruta extra', 10, 'Para plátano frito u otros'),
-      P('snacks', SL, 'Crepas', 'Crepa Toscana', 85, { d: 'Salsa de tomate, queso manchego y pepperoni' }),
-      P('snacks', SL, 'Crepas', 'Crepa Honolulú', 90, { d: 'Queso manchego, jamón de pavo, piña, espinaca y aderezo chipotle' }),
-      P('snacks', SL, 'Crepas', 'Crepa Campireña', 85, { d: 'Embutido a elegir, queso manchego y aderezo chipotle' }),
-      P('snacks', SL, 'Crepas', 'Crepa Portobello', 90, { d: 'Queso manchego, champiñones, jamón y espinaca' }),
-      P('snacks', SL, 'Crepas', 'Crepa Marina', 110, { d: 'Queso manchego, camarones salteados, queso Philadelphia y aderezo' }),
-      P('snacks', SL, 'Elotes', 'Vaso de elote', 35, { d: 'Queso, crema, mayonesa, queso amarillo y 1 topping' }),
-      P('snacks', SL, 'Elotes', 'Charola chica', 65, { d: 'Sabritas a elegir, queso, crema, mayonesa y queso amarillo' }),
-      P('snacks', SL, 'Elotes', 'Charola jumbo', 120, { d: '2 Sabritas a elegir, Maruchan, queso, crema, mayonesa y queso amarillo' }),
-      P('snacks', SL, 'Elotes', 'Tostielotes', 60, { d: 'Tostitos, elote, queso, crema, mayonesa y queso amarillo' }),
-      P('snacks', SL, 'Croissant', 'Croissant salado', 75, { d: 'Queso manchego, jamón y aderezo chipotle' }),
-      P('snacks', SL, 'Botanas', 'Papas locas', 45, { d: 'Papa a elección, pepino, salchicha, cuerito, cacahuate, Rielito y salsas' }),
-      P('snacks', SL, 'Botanas', 'Salchipulpos', 55),
-      P('snacks', SL, 'Bebidas', 'Coca-Cola 600 ml', 25),
-      P('snacks', SL, 'Bebidas', 'Agua', 10)
-    ],
-    inv: [
-      { n: 'Café en grano', q: 5000, u: 'g', min: 1000 },
-      { n: 'Leche entera', q: 20, u: 'L', min: 5 },
-      { n: 'Jarabe de caramelo', q: 2, u: 'botellas', min: 1 },
-      { n: 'Jarabe de vainilla', q: 2, u: 'botellas', min: 1 },
-      { n: 'Jarabe de avellana', q: 2, u: 'botellas', min: 1 },
-      { n: 'Jarabe de crema irlandesa', q: 2, u: 'botellas', min: 1 },
-      { n: 'Vasos 16 oz', q: 150, u: 'pzas', min: 50 },
-      { n: 'Tapas 16 oz', q: 150, u: 'pzas', min: 50 },
-      { n: 'Vasos 12 oz (fresas)', q: 100, u: 'pzas', min: 30 },
-      { n: 'Fresa', q: 4, u: 'kg', min: 1 },
-      { n: 'Nutella', q: 2, u: 'frascos', min: 1 },
-      { n: 'Queso Philadelphia', q: 3, u: 'pzas', min: 1 },
-      { n: 'Coca-Cola 600 ml', q: 24, u: 'pzas', min: 6 },
-      { n: 'Agua', q: 24, u: 'pzas', min: 6 }
-    ]
-  };
-}
-
-/* ============================================================================
-   RELOJ Y VALIDACIÓN DE HORARIO TEPIC, NAYARIT (America/Mazatlan)
-   ============================================================================ */
-function getTepicNow() {
-  const now = new Date();
-  const fmt = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/Mazatlan',
-    year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', second: '2-digit',
-    hour12: false
-  });
-  const parts = {};
-  fmt.formatToParts(now).forEach(p => { parts[p.type] = p.value; });
-  const hour = parseInt(parts.hour, 10) % 24;
-  const minute = parseInt(parts.minute, 10);
-  const dateStr = `${parts.year}-${parts.month}-${parts.day}`;
-  const timeStr = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
-  const isOpen = hour >= 8 && hour < 22;
-  return { dateStr, timeStr, hour, minute, isOpen };
-}
-
-const today = () => getTepicNow().dateStr;
-const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const dt = s => new Date(s + 'T00:00');
-const add = (s, n) => { const d = dt(s); d.setDate(d.getDate() + n); return iso(d); };
-const monday = s => add(s, -((dt(s).getDay() + 6) % 7));
-
-let syncing = false;
-let lastHash = '';
-let notifiedReadyIds = new Set();
-let activeWaiterAlerts = [];
-let firstCloudPullDone = false;
-
-function updateClock() {
-  const t = getTepicNow();
-  const pill = $('clockPill');
-  if (!pill) return;
-  const isCloud = API_URL.startsWith('http');
-  const dotColor = syncing ? 'bg-amber-400 animate-ping' : (t.isOpen ? 'bg-emerald-400' : 'bg-rose-500');
-  const statusLabel = t.isOpen ? 'Abierto' : 'Cerrado';
-  const cloudLabel = syncing ? 'Sincronizando...' : (isCloud ? 'Conectado' : 'Local');
-  pill.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span><span class="truncate">Tepic ${t.timeStr} · ${statusLabel} · <b>${cloudLabel}</b></span>`;
-}
-setInterval(updateClock, 1000);
-
-/* ============================================================================
-   NOTIFICACIONES PARA MESEROS CUANDO EL CHEF MARCA UNA ORDEN LISTA
-   ============================================================================ */
-function playWaiterChime() {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const notes = [659.25, 880];
-    notes.forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.14, ctx.currentTime + idx * 0.14);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.35);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(ctx.currentTime + idx * 0.14);
-      osc.stop(ctx.currentTime + idx * 0.14 + 0.36);
-    });
-  } catch (e) {}
-}
-
-function getReadyOrdersForWaiter() {
-  return (S.chefOrders || []).filter(o => o.status === 'lista' && !o.delivered);
-}
-
-function updateReadyOrdersUI() {
-  const ready = getReadyOrdersForWaiter();
-  const btn = $('readyOrdersBtn');
-  const badge = $('readyOrdersBadge');
-  if (btn && badge) {
-    badge.textContent = ready.length;
-    if (ready.length > 0 && tab !== 'chef') btn.classList.remove('hidden');
-    else btn.classList.add('hidden');
-  }
-  drawWaiterAlertBanner();
-}
-
-function detectNewlyReadyOrders() {
-  const ready = getReadyOrdersForWaiter();
-  let hasNew = false;
-  ready.forEach(o => {
-    const key = String(o.id);
-    if (!notifiedReadyIds.has(key)) {
-      notifiedReadyIds.add(key);
-      if (firstCloudPullDone && tab !== 'chef') {
-        activeWaiterAlerts.push(o);
-        hasNew = true;
-      }
-    }
-  });
-  if (hasNew) {
-    playWaiterChime();
-    toast(`🔔 ¡Orden #${activeWaiterAlerts[activeWaiterAlerts.length - 1].no || ''} lista para entregar!`);
-  }
-  firstCloudPullDone = true;
-  updateReadyOrdersUI();
-}
-
-function dismissWaiterAlert(id) {
-  activeWaiterAlerts = activeWaiterAlerts.filter(a => String(a.id) !== String(id));
-  drawWaiterAlertBanner();
-}
-
-function drawWaiterAlertBanner() {
-  const box = $('waiterAlertBanner');
-  if (!box) return;
-  if (!activeWaiterAlerts.length || tab === 'chef') {
-    box.innerHTML = '';
-    box.classList.add('hidden');
-    box.classList.remove('flex');
-    return;
-  }
-  box.classList.remove('hidden');
-  box.classList.add('flex');
-  box.innerHTML = activeWaiterAlerts.map(o => {
-    const itemsTxt = (o.items || []).map(l => `${l.q}x ${l.n}`).join(', ');
-    return `
-      <div class="bg-emerald-950 text-white border-2 border-emerald-400 rounded-2xl p-3.5 shadow-2xl animate-pop flex items-start justify-between gap-2.5">
-        <div class="min-w-0">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
-            <span>🔔 Orden #${o.no || o.id} Lista</span>
-            <span class="text-[11px] font-normal text-emerald-100">· ${esc(o.time || '')}</span>
-          </div>
-          <p class="text-xs sm:text-sm font-bold text-white mt-0.5 line-clamp-2">${esc(itemsTxt || 'Pedido listo en cocina/barra')}</p>
-          ${o.extraNote ? `<p class="text-[11px] text-amber-300 font-semibold mt-0.5 truncate">Nota: ${esc(o.extraNote)}</p>` : ''}
-          <div class="flex gap-2 mt-2">
-            <button onclick="markOrderDelivered('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-cafe-950 font-extrabold text-[11px]">
-              ✅ Entregada
-            </button>
-            <button onclick="dismissWaiterAlert('${esc(o.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-emerald-200 font-semibold text-[11px]">
-              Cerrar aviso
-            </button>
-          </div>
-        </div>
-        <button onclick="dismissWaiterAlert('${esc(o.id)}')" class="text-emerald-200 hover:text-white font-bold text-sm shrink-0">✕</button>
-      </div>`;
-  }).join('');
-}
-
-function markOrderDelivered(id) {
-  const o = (S.chefOrders || []).find(x => String(x.id) === String(id));
-  if (o) o.delivered = true;
-  activeWaiterAlerts = activeWaiterAlerts.filter(a => String(a.id) !== String(id));
-  saveLocal();
-  updateReadyOrdersUI();
-  if ($('ovbox').innerHTML.includes('Órdenes Listas para Entregar')) {
-    openReadyOrdersModal();
-  }
-  toast('✅ Marcada como entregada al cliente');
-}
-
-function openReadyOrdersModal() {
-  const ready = getReadyOrdersForWaiter();
-  $('ovbox').innerHTML = `
-    <div onclick="if(event.target===this)closeOpt()" class="fixed inset-0 bg-black/65 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-      <div class="bg-white dark:bg-cafe-900 w-full max-w-lg rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-emerald-400 animate-pop max-h-[88vh] overflow-y-auto">
-        <div class="flex justify-between items-center mb-4">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl">🔔</span>
-            <h2 class="text-lg sm:text-xl font-extrabold text-cafe-900 dark:text-white">Órdenes Listas para Entregar</h2>
-          </div>
-          <button onclick="closeOpt()" class="w-8 h-8 rounded-full bg-cafe-100 dark:bg-cafe-800 font-bold">✕</button>
-        </div>
-        ${ready.length ? `
-          <div class="space-y-2.5">
-            ${ready.map(o => `
-              <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700 flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="font-extrabold text-sm text-emerald-900 dark:text-emerald-300">Orden #${o.no || o.id} · ${esc(o.time || '')}</div>
-                  <div class="text-xs text-stone-700 dark:text-stone-200 mt-0.5">${esc((o.items || []).map(l => `${l.q}x ${l.n}${l.v ? ' (' + l.v + ')' : ''}`).join(', '))}</div>
-                  ${o.extraNote ? `<div class="text-xs font-bold text-amber-700 dark:text-amber-300 mt-1">Nota: ${esc(o.extraNote)}</div>` : ''}
-                </div>
-                <button onclick="markOrderDelivered('${esc(o.id)}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shrink-0 shadow">
-                  ✅ Entregada
-                </button>
-              </div>`).join('')}
-          </div>` : `<p class="text-sm text-stone-500 text-center py-6">No hay órdenes listas pendientes de entrega.</p>`}
-      </div>
-    </div>`;
-}
-
-/* ============================================================================
-   SINCRONIZACIÓN EN TIEMPO REAL CON GOOGLE SHEETS
-   ============================================================================ */
-const saveLocal = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
-function loadLocal() {
-  try {
-    const x = JSON.parse(localStorage.getItem(K));
-    if (x && Array.isArray(x.products) && Array.isArray(x.sales) && Array.isArray(x.inv)) {
-      if (!Array.isArray(x.chefOrders)) x.chefOrders = [];
-      return x;
-    }
-  } catch (e) {}
-  return fresh();
-}
-let S = loadLocal();
-(S.chefOrders || []).forEach(o => { if (o.status === 'lista') notifiedReadyIds.add(String(o.id)); });
-saveLocal();
-
-async function pullCloud() {
-  if (!API_URL.startsWith('http') || syncing) return;
-  const active = document.activeElement;
-  if (active && (active.tagName === 'INPUT' || active.tagName === 'SELECT' || active.tagName === 'TEXTAREA')) return;
-  try {
-    const res = await fetch(API_URL + '?t=' + Date.now());
-    const data = await res.json();
-    if (data && Array.isArray(data.products) && Array.isArray(data.sales) && Array.isArray(data.inv)) {
-      if (!Array.isArray(data.chefOrders)) data.chefOrders = S.chefOrders || [];
-      const prevMap = {};
-      (S.chefOrders || []).forEach(x => { prevMap[String(x.id)] = x; });
-      data.chefOrders = data.chefOrders.map(x => {
-        const localMatch = prevMap[String(x.id)];
-        return localMatch && localMatch.delivered ? { ...x, delivered: true } : x;
-      });
-      if (data.products.length === 0 && S.products.length > 0) {
-        await pushCloud({ action: 'syncProducts', products: S.products });
-        await pushCloud({ action: 'syncInv', inv: S.inv });
-        return;
-      }
-      const h = JSON.stringify(data);
-      if (h !== lastHash) {
-        lastHash = h;
-        S = data;
-        saveLocal();
-        detectNewlyReadyOrders();
-        smartRefresh();
-      } else {
-        detectNewlyReadyOrders();
-      }
-    }
-  } catch (e) {}
-}
-
-async function pushCloud(payload) {
-  saveLocal();
-  if (!API_URL.startsWith('http')) return;
-  syncing = true;
-  updateClock();
-  try {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (data && Array.isArray(data.products) && Array.isArray(data.sales) && Array.isArray(data.inv)) {
-      if (!Array.isArray(data.chefOrders)) data.chefOrders = S.chefOrders || [];
-      const prevMap = {};
-      (S.chefOrders || []).forEach(x => { prevMap[String(x.id)] = x; });
-      data.chefOrders = data.chefOrders.map(x => {
-        const localMatch = prevMap[String(x.id)];
-        return localMatch && localMatch.delivered ? { ...x, delivered: true } : x;
-      });
-      lastHash = JSON.stringify(data);
-      S = data;
-      saveLocal();
-      detectNewlyReadyOrders();
-      smartRefresh();
-    }
-  } catch (e) {
-    toast('Guardado localmente (revisa conexión a internet)');
-  } finally {
-    syncing = false;
-    updateClock();
-  }
-}
-
-function smartRefresh() {
-  updateChefBadge();
-  updateReadyOrdersUI();
-  if (tab === 'venta') {
-    drawFilters();
-    drawProds();
-    drawCart();
-    drawToday();
-  } else if (tab === 'chef') {
-    drawChef();
-  } else if (tab === 'hist') {
-    drawHist();
-  } else {
-    render();
-  }
-}
-
-setInterval(pullCloud, 4000);
-setTimeout(pullCloud, 500);
-
-/* ============================================================================
-   UTILIDADES Y ESTADO DE LA INTERFAZ
-   ============================================================================ */
-const $ = id => document.getElementById(id);
-const m = n => '$' + (Math.round(+n * 100) / 100).toLocaleString('es-MX');
-const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-function toast(t) {
-  const e = $('toast');
-  e.textContent = t;
-  e.classList.remove('opacity-0', 'pointer-events-none');
-  e.classList.add('opacity-100');
-  clearTimeout(toast.t);
-  toast.t = setTimeout(() => {
-    e.classList.add('opacity-0', 'pointer-events-none');
-    e.classList.remove('opacity-100');
-  }, 2800);
-}
-
-const initialUrlTab = new URLSearchParams(window.location.search).get('vista');
-let lastSaleId = null, tab = initialUrlTab === 'chef' ? 'chef' : 'venta';
-let per = 'week', ref = today(), sec = 'cafe', sub = '', cat = '', searchProd = '';
-let cart = [], pay = 'Efectivo', cash = '', opt = null, armed = null, hf = '', hq = '';
-let chefFilter = 'pendiente';
-let editSaleState = null;
-
-const tabs = [
-  { id: 'venta', icon: '🛒', label: 'Tomar Pedido' },
-  { id: 'chef', icon: '👨‍🍳', label: 'Cocina / Chef' },
-  { id: 'rep', icon: '📊', label: 'Ventas y Reportes' },
-  { id: 'inv', icon: '📦', label: 'Inventario' },
-  { id: 'menu', icon: '📋', label: 'Editar Menú' },
-  { id: 'hist', icon: '🧾', label: 'Historial y Excel' }
-];
-
-const pById = id => S.products.find(p => p.id == id);
-const isArm = k => armed && armed.k == k && Date.now() - armed.t < 5000;
-function ask(k, fn) { if (isArm(k)) { armed = null; fn(); return; } armed = { k, t: Date.now() }; refresh(); }
-const refresh = () => tab == 'hist' ? drawHist() : (tab == 'chef' ? drawChef() : render());
-
-function openChefNewTab() {
-  const url = new URL(window.location.href);
-  url.searchParams.set('vista', 'chef');
-  const win = window.open(url.toString(), '_blank');
-  if (!win) {
-    go('chef');
-    toast('Abriendo vista del Chef aquí (permite ventanas emergentes para pestaña nueva)');
-  }
-}
-
-function updateChefBadge() {
-  const pending = (S.chefOrders || []).filter(o => o.status === 'pendiente').length;
-  const b = $('chefBadgeHeader');
-  if (b) {
-    b.textContent = pending;
-    if (pending > 0) b.classList.remove('hidden');
-    else b.classList.add('hidden');
-  }
-}
-
-function nav() {
-  const pending = (S.chefOrders || []).filter(o => o.status === 'pendiente').length;
-  const ready = getReadyOrdersForWaiter().length;
-  $('nav').innerHTML = tabs.map(t => {
-    const active = t.id === tab;
-    let badge = '';
-    if (t.id === 'chef' && pending > 0) {
-      badge = `<span class="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${active ? 'bg-cafe-950 text-gold-400' : 'bg-rose-600 text-white'}">${pending}</span>`;
-    } else if (t.id === 'venta' && ready > 0) {
-      badge = `<span class="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-emerald-500 text-cafe-950">${ready} 🔔</span>`;
-    }
-    return `<button onclick="go('${t.id}')" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 sm:gap-2 whitespace-nowrap ${
-      active
-        ? 'bg-gold-400 text-cafe-950 shadow-sm'
-        : 'bg-cafe-800/80 text-gold-400/90 hover:bg-cafe-700 border border-cafe-700'
-    }"><span>${t.icon}</span><span>${t.label}</span>${badge}</button>`;
-  }).join('');
-}
-
-function go(t) {
-  tab = t;
-  armed = null;
-  if (t === 'rep') ref = today();
-  render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function render() {
-  nav();
-  updateClock();
-  updateChefBadge();
-  updateReadyOrdersUI();
-  if (tab != 'venta') opt = null;
-  $('app').innerHTML = ({ venta: vVenta, chef: vChef, menu: vMenu, inv: vInv, rep: vRep, hist: vHist }[tab])();
-  if (tab == 'venta') { drawFilters(); drawProds(); drawCart(); drawToday(); }
-  if (tab == 'chef') { drawChef(); }
-  if (tab == 'hist') drawHist();
-  drawOpt();
-  drawBar();
-}
-
-/* ============================================================================
-1. PESTAÑA TOMAR PEDIDO (MESEROS)
-   ============================================================================ */
-const tot = () => cart.reduce((a, l) => a + l.p * l.q, 0);
-const nItems = () => cart.reduce((a, l) => a + l.q, 0);
-const ld = l => [l.v, l.fl].filter(Boolean).concat(m(l.p) + ' c/u').join(' · ');
-const ld0 = l => [l.v, l.fl, l.note ? 'Nota: ' + l.note : ''].filter(Boolean).join(' · ');
-const sumT = s => (s.items || []).map(l => `${l.q}x ${l.n}${l.v ? ' (' + l.v + ')' : ''}${l.fl ? ' [' + l.fl + ']' : ''}${l.note ? ' - ' + l.note : ''}`).join(', ');
-
-function vVenta() {
-  const low = S.inv.filter(x => x.q <= x.min).length;
-  const ready = getReadyOrdersForWaiter();
-  const tp = getTepicNow();
-  return `
-    ${ready.length ? `
-      <div class="bg-emerald-50 dark:bg-emerald-950/60 border-2 border-emerald-500 text-emerald-950 dark:text-emerald-100 p-3.5 sm:p-4 rounded-2xl mb-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-        <div class="min-w-0">
-          <p class="font-extrabold text-xs sm:text-sm">🔔 ¡${ready.length} orden${ready.length > 1 ? 'es' : ''} marcada${ready.length > 1 ? 's' : ''} como lista${ready.length > 1 ? 's' : ''} por el Chef!</p>
-          <p class="text-[11px] sm:text-xs opacity-90 truncate">${esc(ready.map(o => `Orden #${o.no || o.id}: ${(o.items || []).map(l => `${l.q}x ${l.n}`).join(', ')}`).join(' · '))}</p>
-        </div>
-        <button onclick="openReadyOrdersModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shrink-0 shadow">
-          Ver y Entregar
-        </button>
-      </div>` : ''}
-
-    ${!tp.isOpen ? `
-      <div class="bg-rose-50 dark:bg-rose-950/60 border-l-4 border-rose-600 text-rose-800 dark:text-rose-200 p-3.5 sm:p-4 rounded-xl mb-4 flex items-center justify-between gap-3 shadow-sm">
-        <div>
-          <p class="font-bold text-xs sm:text-sm">🕒 Negocio Cerrado en Tepic, Nayarit (${tp.timeStr})</p>
-          <p class="text-[11px] sm:text-xs opacity-90">El sistema solo permite enviar y registrar ventas entre las 8:00 AM y las 10:00 PM.</p>
-        </div>
-      </div>` : ''}
-
-    ${low ? `
-      <div onclick="go('inv')" class="cursor-pointer bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl mb-4 flex items-center justify-between hover:bg-amber-100 transition">
-        <span class="text-xs sm:text-sm font-semibold">⚠️ Aviso: Hay <b>${low}</b> insumo${low > 1 ? 's' : ''} por terminarse en inventario.</span>
-        <span class="text-xs font-bold underline shrink-0 ml-2">Revisar →</span>
-      </div>` : ''}
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
-      <div class="lg:col-span-7 xl:col-span-8 space-y-4">
-        <div class="bg-white dark:bg-cafe-900 p-3.5 sm:p-4 rounded-2xl border border-cafe-200 dark:border-cafe-800 shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-cafe-600 dark:text-gold-400">Paso 1 · Elige qué pide el cliente</span>
-            <input type="search" value="${esc(searchProd)}" oninput="searchProd=this.value;drawProds()" placeholder="🔍 Buscar bebida o snack..." class="text-xs sm:text-sm px-3 py-1.5 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-cafe-600">
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5 sm:gap-3 mb-3.5">
-            ${Object.entries(SEC).map(([k, info]) => {
-              const active = sec === k;
-              return `<button onclick="setSec('${k}')" class="p-2.5 sm:p-3.5 rounded-2xl border-2 text-left transition flex items-center gap-2.5 sm:gap-3 ${
-                active
-                  ? 'border-cafe-600 bg-cafe-600 text-white shadow-md'
-                  : 'border-cafe-200 dark:border-cafe-800 bg-cafe-50 dark:bg-cafe-800/60 hover:border-cafe-500'
-              }">
-                <span class="text-2xl sm:text-3xl shrink-0">${info.icon}</span>
-                <div class="min-w-0">
-                  <div class="font-bold text-sm sm:text-base md:text-lg leading-tight truncate">${info.label}</div>
-                  <div class="text-[11px] ${active ? 'text-cafe-100' : 'text-stone-500 dark:text-stone-400'} hidden md:block truncate">${info.desc}</div>
-                </div>
-              </button>`;
-            }).join('')}
-          </div>
-
-          <div id="filters" class="space-y-2"></div>
-        </div>
-
-        <div id="prods" class="space-y-5"></div>
-      </div>
-
-      <div class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24" id="cartbox"></div>
-    </div>
-
-    <div class="mt-6 sm:mt-8 bg-white dark:bg-cafe-900 p-4 sm:p-5 rounded-2xl border border-cafe-200 dark:border-cafe-800 shadow-sm" id="today"></div>
-  `;
-}
-
-function setSec(k) {
-  sec = k; sub = ''; cat = ''; searchProd = '';
-  render();
-}
-
-function drawFilters() {
-  const el = $('filters');
-  if (!el) return;
-  const ps = S.products.filter(p => p.sec == sec);
-  const subs = [...new Set(ps.map(p => p.sub).filter(Boolean))];
-  if (sub && !subs.includes(sub)) sub = '';
-  const cats = [...new Set(ps.filter(p => !sub || p.sub == sub).map(p => p.cat))];
-  if (cat && !cats.includes(cat)) cat = '';
-
-  el.innerHTML =
-    (subs.length ? `<div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">${['', ...subs].map(x => `
-      <button onclick="sub='${esc(x)}';cat='';drawFilters();drawProds()" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition whitespace-nowrap ${
-        sub == x ? 'bg-cafe-800 text-gold-400 dark:bg-gold-400 dark:text-cafe-950' : 'bg-cafe-100 dark:bg-cafe-800 text-cafe-800 dark:text-stone-300'
-      }">${x ? (x === 'Dulces' ? '🍓 Dulces' : '🌶️ Salados') : 'Todos los grupos'}</button>`).join('')}</div>` : '') +
-    `<div class="flex gap-1.5 overflow-x-auto no-scrollbar pt-1">${['', ...cats].map(x => `
-      <button onclick="cat='${esc(x)}';drawFilters();drawProds()" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap border ${
-        cat == x
-          ? 'border-cafe-600 bg-cafe-600 text-white'
-          : 'border-cafe-200 dark:border-cafe-700 bg-white dark:bg-cafe-800/40 hover:bg-cafe-100'
-      }">${x ? esc(x) : 'Todas las categorías'}</button>`).join('')}</div>`;
-}
-
-const tile = p => {
-  const minP = Math.min(...p.v.map(x => x.p));
-  const hasOpts = p.v.length > 1 || p.fl;
-  const imgUrl = getProdImg(p);
-  const fallbackUrl = CAT_FALLBACK[p.cat] || CAT_FALLBACK['Café'];
-  return `
-    <button onclick="tap('${p.id}')" class="group bg-white dark:bg-cafe-900 hover:bg-cafe-100/70 dark:hover:bg-cafe-800 border border-cafe-200 dark:border-cafe-800 hover:border-cafe-500 rounded-2xl overflow-hidden text-left transition shadow-sm hover:shadow-md flex flex-col justify-between active:scale-[0.98]">
-      <div class="w-full">
-        <div class="relative w-full h-24 sm:h-28 md:h-32 bg-cafe-100 dark:bg-cafe-800 overflow-hidden">
-          <img src="${esc(imgUrl)}" alt="${esc(p.n)}" loading="lazy" onerror="this.onerror=null;this.src='${esc(fallbackUrl)}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-          ${p.tag ? `<span class="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-pink-600 text-white shadow">${esc(p.tag)}</span>` : ''}
-        </div>
-        <div class="p-2.5 sm:p-3 pb-1">
-          <div class="font-bold text-xs sm:text-sm md:text-[15px] text-cafe-900 dark:text-stone-100 group-hover:text-cafe-600 dark:group-hover:text-gold-400 leading-snug line-clamp-2">${esc(p.n)}</div>
-          ${p.d ? `<p class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400 mt-1 line-clamp-2 leading-relaxed">${esc(p.d)}</p>` : ''}
-        </div>
-      </div>
-      <div class="px-2.5 sm:px-3 pb-2.5 sm:pb-3 pt-2 mt-1 border-t border-cafe-100 dark:border-cafe-800 flex items-center justify-between gap-1 w-full">
-        <span class="font-extrabold text-sm sm:text-base text-cafe-600 dark:text-gold-400 whitespace-nowrap">${p.v.length > 1 ? 'Desde ' : ''}${m(minP)}</span>
-        <span class="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-md bg-cafe-100 dark:bg-cafe-800 text-cafe-800 dark:text-stone-300 whitespace-nowrap">
-          ${hasOpts ? 'Opciones +' : '+ Agregar'}
+    <!-- Banner Promocional Superior -->
+    <div class="bg-slate-900 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide">
+        <span class="inline-flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-gold-400"></i>
+            Promoción del mes: <strong class="text-gold-400">Valoración inicial GRATIS</strong> o <strong class="text-gold-400">15% de descuento</strong> en Blanqueamiento LED.
+            <button onclick="openAIChat('Quiero aprovechar la promoción del blanqueamiento')" class="underline hover:text-gold-400 ml-1 transition">Agendar ahora</button>
         </span>
-      </div>
-    </button>`;
-};
-
-function groupBy(ps) {
-  const gs = [];
-  ps.forEach(p => {
-    const g = (p.sub ? p.sub + ' · ' : '') + p.cat;
-    let o = gs.find(x => x.g == g);
-    if (!o) gs.push(o = { g, a: [] });
-    o.a.push(p);
-  });
-  return gs;
-}
-
-function drawProds() {
-  const el = $('prods');
-  if (!el) return;
-  const q = searchProd.trim().toLowerCase();
-  const ps = S.products.filter(p => {
-    if (q) return p.n.toLowerCase().includes(q) || (p.d && p.d.toLowerCase().includes(q)) || p.cat.toLowerCase().includes(q);
-    return p.sec == sec && (!sub || p.sub == sub) && (!cat || p.cat == cat);
-  });
-  const gs = groupBy(ps);
-  el.innerHTML =
-    (sec == 'cafe' && !q ? '<div class="text-[11px] sm:text-xs font-medium text-cafe-700 dark:text-gold-400 bg-cafe-100/80 dark:bg-cafe-800/80 px-3 py-2 rounded-xl inline-block">ℹ️ Todas las bebidas de cafetería se sirven en vaso de 16 oz.</div>' : '') +
-    (gs.length
-      ? gs.map(o => `
-        <div>
-          <h3 class="text-xs font-extrabold uppercase tracking-widest text-cafe-600 dark:text-gold-400 mb-2.5 flex items-center gap-2">
-            <span>${esc(o.g)}</span>
-            <span class="h-px flex-1 bg-cafe-200 dark:bg-cafe-800"></span>
-          </h3>
-          <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3.5">${o.a.map(tile).join('')}</div>
-        </div>`).join('')
-      : '<div class="bg-white dark:bg-cafe-900 p-8 rounded-2xl text-center text-stone-500 border border-cafe-200 dark:border-cafe-800">No se encontraron productos con ese filtro.</div>');
-}
-
-function tap(id) {
-  const p = pById(id);
-  if (!p) return;
-  if (p.v.length > 1 || p.fl) {
-    opt = { id, vi: 0, fi: 0, note: '' };
-    drawOpt();
-  } else {
-    addLine(p, 0, null, '');
-  }
-}
-
-function drawOpt() {
-  const b = $('ovbox');
-  if (!opt) { b.innerHTML = ''; return; }
-  const p = pById(opt.id), v = p.v[opt.vi];
-  const imgUrl = getProdImg(p);
-  const fallbackUrl = CAT_FALLBACK[p.cat] || CAT_FALLBACK['Café'];
-  b.innerHTML = `
-    <div onclick="if(event.target===this)closeOpt()" class="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center z-50 p-0 sm:p-4">
-      <div class="bg-white dark:bg-cafe-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl border border-cafe-200 dark:border-cafe-700 animate-pop max-h-[92vh] overflow-y-auto">
-        <div class="flex justify-between items-center gap-3 mb-4">
-          <div class="flex items-center gap-3 min-w-0">
-            <img src="${esc(imgUrl)}" alt="${esc(p.n)}" onerror="this.onerror=null;this.src='${esc(fallbackUrl)}'" class="w-14 h-14 rounded-2xl object-cover border border-cafe-200 dark:border-cafe-700 shrink-0">
-            <div class="min-w-0">
-              <span class="text-[11px] font-bold uppercase text-cafe-600 dark:text-gold-400">Personalizar pedido</span>
-              <h2 class="text-lg sm:text-xl font-extrabold text-cafe-900 dark:text-white truncate">${esc(p.n)}</h2>
-            </div>
-          </div>
-          <button onclick="closeOpt()" class="w-8 h-8 rounded-full bg-cafe-100 dark:bg-cafe-800 text-stone-600 dark:text-stone-300 font-bold shrink-0">✕</button>
-        </div>
-
-        ${p.v.length > 1 ? `
-          <div class="mb-4">
-            <label class="block text-xs font-bold uppercase text-stone-500 mb-2">1. Elige temperatura o tamaño:</label>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              ${p.v.map((x, i) => `
-                <button onclick="opt.vi=${i};drawOpt()" class="p-2.5 sm:p-3 rounded-xl border-2 font-bold text-xs sm:text-sm transition ${
-                  i == opt.vi ? 'border-cafe-600 bg-cafe-600 text-white' : 'border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800'
-                }">${esc(x.n)} · ${m(x.p)}</button>`).join('')}
-            </div>
-          </div>` : ''}
-
-        ${p.fl ? `
-          <div class="mb-4">
-            <label class="block text-xs font-bold uppercase text-stone-500 mb-2">${p.v.length > 1 ? '2.' : '1.'} Elige el sabor:</label>
-            <div class="flex flex-wrap gap-2">
-              ${(FL[p.fl] || []).map((x, i) => `
-                <button onclick="opt.fi=${i};drawOpt()" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border-2 text-xs sm:text-sm font-semibold transition ${
-                  i == opt.fi ? 'border-cafe-600 bg-cafe-600 text-white' : 'border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800'
-                }">${esc(x)}</button>`).join('')}
-            </div>
-          </div>` : ''}
-
-        <div class="mb-5">
-          <label class="block text-xs font-bold uppercase text-stone-500 mb-1.5">Nota para cocina/barra (opcional):</label>
-          <input id="optNote" value="${esc(opt.note || '')}" oninput="opt.note=this.value" placeholder="Ej. Deslactosada, poca azúcar, extra fresa..." class="w-full px-3.5 py-2.5 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-sm">
-        </div>
-
-        <div class="flex gap-2.5 sm:gap-3">
-          <button onclick="closeOpt()" class="px-4 py-3 rounded-xl font-semibold text-sm bg-stone-200 dark:bg-cafe-800 text-stone-700 dark:text-stone-300">Cancelar</button>
-          <button onclick="addOpt()" class="flex-1 py-3 rounded-xl font-bold text-sm bg-cafe-600 hover:bg-cafe-500 text-white shadow-lg">Agregar · ${m(v.p)}</button>
-        </div>
-      </div>
-    </div>`;
-}
-
-function closeOpt() { opt = null; drawOpt(); }
-function addOpt() {
-  const p = pById(opt.id);
-  const fl = p.fl ? ((FL[p.fl] || [])[opt.fi] || null) : null;
-  addLine(p, opt.vi, fl, (opt.note || '').trim());
-  closeOpt();
-}
-
-function addLine(p, vi, fl, note = '') {
-  const v = p.v[vi];
-  const k = p.id + '|' + vi + '|' + (fl || '');
-  const l = cart.find(x => x.k == k && (x.note || '') === note);
-  if (l) l.q++;
-  else cart.push({ k, pid: p.id, n: p.n, sec: p.sec, sub: p.sub || '', cat: p.cat, v: v.n, fl: fl || '', p: v.p, q: 1, note });
-  drawCart();
-  toast(`+1 ${p.n} agregado`);
-}
-
-function qty(i, d) {
-  cart[i].q += d;
-  if (cart[i].q <= 0) cart.splice(i, 1);
-  drawCart();
-}
-function clearCart() { cart = []; cash = ''; drawCart(); }
-function setQuickNote(i, txt) {
-  const cur = cart[i].note.trim();
-  cart[i].note = cur ? cur + ', ' + txt : txt;
-  drawCart();
-}
-
-function chg() {
-  const e = $('chg');
-  if (!e) return;
-  if (cash === '') { e.innerHTML = ''; return; }
-  const d = +cash - tot();
-  e.innerHTML = d >= 0
-    ? `<span class="text-emerald-600 dark:text-emerald-400 font-bold text-xs sm:text-sm">💰 Cambio a entregar: ${m(d)}</span>`
-    : `<span class="text-rose-600 dark:text-rose-400 font-bold text-xs sm:text-sm">⚠️ Faltan ${m(-d)} para completar</span>`;
-}
-
-/* ============================================================================
-   MODAL DE MESERO: ¿AGREGAR NOTA EXTRA? SÍ / NO → ENVÍA AL CHEF Y REGISTRA VENTA
-   ============================================================================ */
-function askSendToChef() {
-  if (!cart.length) {
-    toast('Agrega al menos un producto primero');
-    return;
-  }
-  const tp = getTepicNow();
-  if (!tp.isOpen) {
-    toast('Negocio cerrado en Tepic (Horario: 8:00 AM a 10:00 PM)');
-    return;
-  }
-  const t = tot();
-  if (pay == 'Efectivo' && cash !== '' && +cash < t) {
-    toast('El efectivo recibido es menor al total');
-    return;
-  }
-  $('ovbox').innerHTML = `
-    <div onclick="if(event.target===this)closeOpt()" class="fixed inset-0 bg-black/65 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-      <div class="bg-white dark:bg-cafe-900 w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-amber-400 animate-pop">
-        <div class="flex justify-between items-center mb-3">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl">👨‍🍳</span>
-            <h2 class="text-lg sm:text-xl font-extrabold text-cafe-900 dark:text-white">Enviar al Chef y Registrar Venta</h2>
-          </div>
-          <button onclick="closeOpt()" class="w-8 h-8 rounded-full bg-cafe-100 dark:bg-cafe-800 font-bold">✕</button>
-        </div>
-
-        <p class="text-sm sm:text-base font-bold text-cafe-800 dark:text-gold-400 mb-4 bg-cafe-50 dark:bg-cafe-800/80 p-3.5 rounded-2xl border border-cafe-200 dark:border-cafe-700 text-center">
-          ¿Agregar alguna nota extra?
-        </p>
-
-        <div id="chefNoteChoice" class="grid grid-cols-2 gap-3">
-          <button onclick="showChefExtraNoteInput()" class="py-3.5 px-4 rounded-2xl bg-cafe-600 hover:bg-cafe-500 text-white font-extrabold text-sm sm:text-base shadow-md transition flex flex-col items-center gap-1">
-            <span>✍️ Sí, agregar nota</span>
-            <span class="text-[11px] font-normal opacity-90">Escribir observación</span>
-          </button>
-          <button onclick="sendOrderAndRegisterSale('')" class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-md transition flex flex-col items-center gap-1">
-            <span>🚀 No, enviar directo</span>
-            <span class="text-[11px] font-normal opacity-90">Mandar y registrar venta</span>
-          </button>
-        </div>
-
-        <div id="chefExtraNoteBox" class="hidden space-y-3 mt-2">
-          <div>
-            <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Mesa / Cliente o Nota extra para el Chef:</label>
-            <textarea id="chefExtraNoteInput" rows="3" placeholder="Ej. Mesa 3, sin cebolla en la crepa, todo para llevar..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-cafe-500 bg-cafe-50 dark:bg-cafe-800 text-sm focus:outline-none"></textarea>
-          </div>
-          <div class="flex gap-2">
-            <button onclick="closeOpt()" class="px-4 py-3 rounded-xl font-semibold text-sm bg-stone-200 dark:bg-cafe-800">Cancelar</button>
-            <button onclick="sendOrderAndRegisterSale(document.getElementById('chefExtraNoteInput').value)" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg">
-              👨‍🍳 Enviar y Registrar Venta
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>`;
-}
-
-function showChefExtraNoteInput() {
-  $('chefNoteChoice').classList.add('hidden');
-  $('chefExtraNoteBox').classList.remove('hidden');
-  setTimeout(() => $('chefExtraNoteInput').focus(), 50);
-}
-
-async function sendOrderAndRegisterSale(extraNote) {
-  if (!cart.length) return;
-  const tp = getTepicNow();
-  if (!tp.isOpen) {
-    toast('Negocio cerrado en Tepic (Horario: 8:00 AM a 10:00 PM)');
-    return;
-  }
-  const t = tot();
-  const sid = String(Date.now());
-  const saleDate = tp.dateStr;
-  const saleTime = tp.timeStr;
-  const itemsCopy = cart.map(l => ({
-    n: l.n, sec: l.sec, sub: l.sub, cat: l.cat,
-    v: l.v, fl: l.fl, note: l.note, q: l.q, p: l.p
-  }));
-
-  const newSale = {
-    id: sid,
-    date: saleDate,
-    time: saleTime,
-    pay,
-    total: t,
-    items: itemsCopy
-  };
-  S.sales.push(newSale);
-  lastSaleId = sid;
-
-  if (!Array.isArray(S.chefOrders)) S.chefOrders = [];
-  const nextNo = S.chefOrders.reduce((a, o) => Math.max(a, o.no || 0), 0) + 1;
-  const newOrder = {
-    id: sid,
-    no: nextNo,
-    date: saleDate,
-    time: saleTime,
-    status: 'pendiente',
-    extraNote: (extraNote || '').trim(),
-    items: itemsCopy
-  };
-  S.chefOrders.push(newOrder);
-
-  cart = [];
-  cash = '';
-  closeOpt();
-  updateChefBadge();
-  nav();
-  drawCart();
-  drawToday();
-  toast(`✅ Venta #${sid} registrada (${saleDate} ${saleTime}) y enviada al Chef`);
-
-  await pushCloud({ action: 'addSale', sale: newSale });
-  await pushCloud({ action: 'addChefOrder', order: newOrder });
-}
-
-function drawCart() {
-  const el = $('cartbox');
-  if (!el) return;
-  const n = nItems(), tp = getTepicNow();
-  const lastSale = lastSaleId && S.sales.find(x => String(x.id) === String(lastSaleId));
-
-  el.innerHTML = `
-    <div class="bg-white dark:bg-cafe-900 rounded-2xl border-2 border-cafe-300 dark:border-cafe-700 p-4 sm:p-5 shadow-lg">
-      <div class="flex items-center justify-between border-b border-cafe-200 dark:border-cafe-800 pb-3 mb-3">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-cafe-600 dark:text-gold-400">Paso 2 · Revisa y envía al Chef</span>
-          <h2 class="text-base sm:text-lg font-extrabold">Orden Actual ${n ? `<span class="ml-1 px-2 py-0.5 text-xs rounded-full bg-cafe-600 text-white">${n}</span>` : ''}</h2>
-        </div>
-        ${cart.length ? `<button onclick="clearCart()" class="text-xs font-semibold text-rose-600 hover:underline">Vaciar todo</button>` : ''}
-      </div>
-
-      <div class="max-h-[280px] sm:max-h-[320px] overflow-y-auto pr-1 space-y-2.5 sm:space-y-3 mb-4">
-        ${cart.length ? cart.map((l, i) => `
-          <div class="p-2.5 sm:p-3 rounded-xl bg-cafe-50 dark:bg-cafe-800/70 border border-cafe-200 dark:border-cafe-700">
-            <div class="flex justify-between items-start gap-2">
-              <div class="flex-1 min-w-0">
-                <div class="font-bold text-xs sm:text-sm text-cafe-900 dark:text-white truncate">${esc(l.n)}</div>
-                <div class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400">${esc(ld(l))}</div>
-              </div>
-              <div class="flex items-center gap-1 bg-white dark:bg-cafe-900 rounded-lg border border-cafe-200 dark:border-cafe-700 p-0.5 shrink-0">
-                <button onclick="qty(${i},-1)" class="w-6 h-6 sm:w-7 sm:h-7 rounded-md font-bold hover:bg-cafe-100 dark:hover:bg-cafe-800">−</button>
-                <span class="w-5 sm:w-6 text-center font-extrabold text-xs sm:text-sm">${l.q}</span>
-                <button onclick="qty(${i},1)" class="w-6 h-6 sm:w-7 sm:h-7 rounded-md font-bold hover:bg-cafe-100 dark:hover:bg-cafe-800">+</button>
-              </div>
-              <div class="font-extrabold text-xs sm:text-sm min-w-[50px] text-right shrink-0">${m(l.p * l.q)}</div>
-            </div>
-
-            <input class="mt-2 w-full text-xs px-2.5 py-1.5 rounded-lg border border-cafe-200 dark:border-cafe-700 bg-white dark:bg-cafe-900" placeholder="✍️ Escribe ingredientes o notas..." value="${esc(l.note)}" oninput="cart[${i}].note=this.value">
-            <div class="flex gap-1 overflow-x-auto no-scrollbar mt-1.5">
-              ${QUICK_NOTES.map(qn => `<button onclick="setQuickNote(${i},'${qn}')" class="text-[10px] px-2 py-0.5 rounded-md bg-cafe-200/70 dark:bg-cafe-700 text-cafe-900 dark:text-stone-200 whitespace-nowrap hover:bg-cafe-300">+ ${qn}</button>`).join('')}
-            </div>
-          </div>`).join('')
-        : `<div class="py-6 sm:py-8 text-center">
-            <div class="text-2xl sm:text-3xl mb-2">👈</div>
-            <p class="text-xs sm:text-sm font-medium text-stone-500">Toca los productos para armar la orden del cliente.</p>
-          </div>`}
-      </div>
-
-      <div class="bg-cafe-900 text-white rounded-xl p-3 sm:p-3.5 flex items-center justify-between mb-3.5">
-        <span class="text-xs sm:text-sm font-semibold text-gold-400 uppercase tracking-wider">Total de la orden</span>
-        <span class="text-xl sm:text-2xl font-extrabold">${m(tot())}</span>
-      </div>
-
-      <div class="mb-3.5">
-        <label class="block text-xs font-bold uppercase text-stone-500 mb-1.5">¿Cómo paga el cliente?</label>
-        <div class="grid grid-cols-3 gap-2">
-          ${PAY.map(x => `
-            <button onclick="pay='${x.id}';drawCart()" class="py-2 px-1.5 rounded-xl border-2 text-xs font-bold flex flex-col items-center gap-0.5 transition ${
-              pay == x.id
-                ? 'border-cafe-600 bg-cafe-600 text-white shadow-sm'
-                : 'border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800'
-            }">
-              <span class="text-base">${x.icon}</span>
-              <span>${x.label}</span>
-            </button>`).join('')}
-        </div>
-      </div>
-
-      ${pay == 'Efectivo' ? `
-        <div class="mb-3.5 p-2.5 sm:p-3 rounded-xl bg-cafe-50 dark:bg-cafe-800/50 border border-cafe-200 dark:border-cafe-700">
-          <label class="block text-xs font-bold text-stone-600 dark:text-stone-300 mb-1">¿Con cuánto billete paga?</label>
-          <input type="number" inputmode="decimal" min="0" placeholder="Ej. 200" value="${esc(cash)}" oninput="cash=this.value;chg()" class="w-full px-3 py-1.5 sm:py-2 rounded-lg border border-cafe-300 dark:border-cafe-600 bg-white dark:bg-cafe-900 font-bold text-sm sm:text-base">
-          <div class="mt-1.5" id="chg"></div>
-        </div>` : ''}
-
-      <button onclick="askSendToChef()" ${cart.length && tp.isOpen ? '' : 'disabled'} class="w-full py-3.5 rounded-xl font-extrabold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2 ${
-        cart.length && tp.isOpen
-          ? 'bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer'
-          : 'bg-stone-300 dark:bg-cafe-800 text-stone-500 cursor-not-allowed'
-      }">
-        <span>${tp.isOpen ? '👨‍🍳 Enviar al Chef y Registrar Venta' : '🔒 Cerrado (8:00 AM – 10:00 PM)'}</span>
-      </button>
-
-      ${lastSale ? `
-        <div class="mt-3 p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-700 space-y-2">
-          <div class="flex items-center justify-between text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
-            <span>✅ Venta registrada (ID ${esc(lastSale.id)})</span>
-            <span>${m(lastSale.total)}</span>
-          </div>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button onclick="printTicket('${esc(lastSale.id)}')" class="py-2 px-2 rounded-xl font-bold text-xs bg-cafe-600 hover:bg-cafe-500 text-white shadow transition">
-              🖨️ Imprimir
-            </button>
-            <button onclick="pdfTicket('${esc(lastSale.id)}')" class="py-2 px-2 rounded-xl font-bold text-xs bg-white dark:bg-cafe-900 text-cafe-900 dark:text-gold-400 border border-cafe-300 dark:border-cafe-700 hover:bg-cafe-100 transition">
-              📄 PDF
-            </button>
-            <button onclick="openEditSaleModal('${esc(lastSale.id)}')" class="py-2 px-2 rounded-xl font-bold text-xs bg-amber-500 hover:bg-amber-400 text-cafe-950 shadow transition">
-              ✏️ Modificar
-            </button>
-          </div>
-        </div>` : ''}
-    </div>`;
-  chg();
-  drawBar();
-}
-
-function drawBar() {
-  const n = nItems();
-  $('bar').innerHTML = tab == 'venta' && n ? `
-    <div class="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-cafe-900 text-white border-t-2 border-gold-400 px-4 py-2.5 flex items-center justify-between shadow-2xl">
-      <div>
-        <div class="text-[11px] text-gold-400 font-semibold">${n} producto${n > 1 ? 's' : ''} en orden</div>
-        <div class="text-lg sm:text-xl font-extrabold">${m(tot())}</div>
-      </div>
-      <div class="flex gap-2">
-        <button onclick="askSendToChef()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-white font-extrabold text-xs shadow">
-          👨‍🍳 Enviar y Registrar
-        </button>
-        <button onclick="$('cartbox').scrollIntoView({behavior:'smooth'})" class="px-3 py-2 rounded-xl bg-gold-400 text-cafe-950 font-extrabold text-xs shadow">
-          Ver ↑
-        </button>
-      </div>
-    </div>` : '';
-}
-
-/* ============================================================================
-   MODAL PARA MODIFICAR UNA VENTA YA REGISTRADA (Y ACTUALIZAR GOOGLE SHEETS)
-   ============================================================================ */
-function openEditSaleModal(id) {
-  const s = S.sales.find(x => String(x.id) === String(id));
-  if (!s) return;
-  editSaleState = {
-    id: String(s.id),
-    date: s.date,
-    time: s.time,
-    pay: s.pay,
-    addProdId: S.products[0] ? S.products[0].id : '',
-    items: (s.items || []).map(l => ({ ...l }))
-  };
-  drawEditSaleModal();
-}
-
-function closeEditSaleModal() {
-  editSaleState = null;
-  $('ovbox').innerHTML = '';
-}
-
-function editSaleQty(idx, delta) {
-  if (!editSaleState) return;
-  editSaleState.items[idx].q += delta;
-  if (editSaleState.items[idx].q <= 0) editSaleState.items.splice(idx, 1);
-  drawEditSaleModal();
-}
-
-function editSaleAddProd() {
-  if (!editSaleState) return;
-  const p = pById(editSaleState.addProdId);
-  if (!p) return;
-  const v = p.v[0] || { n: '', p: 0 };
-  editSaleState.items.push({
-    n: p.n, sec: p.sec, sub: p.sub || '', cat: p.cat,
-    v: v.n, fl: '', note: '', q: 1, p: v.p
-  });
-  drawEditSaleModal();
-}
-
-function drawEditSaleModal() {
-  if (!editSaleState) return;
-  const newTotal = editSaleState.items.reduce((a, l) => a + l.p * l.q, 0);
-  $('ovbox').innerHTML = `
-    <div onclick="if(event.target===this)closeEditSaleModal()" class="fixed inset-0 bg-black/65 backdrop-blur-xs flex items-center justify-center z-50 p-3 sm:p-4">
-      <div class="bg-white dark:bg-cafe-900 w-full max-w-xl rounded-3xl p-5 sm:p-6 shadow-2xl border-2 border-amber-400 animate-pop max-h-[92vh] overflow-y-auto">
-        <div class="flex justify-between items-center mb-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase text-amber-600 dark:text-gold-400">Edición de Venta Registrada</span>
-            <h2 class="text-lg sm:text-xl font-extrabold text-cafe-900 dark:text-white">✏️ Modificar Venta ID #${esc(editSaleState.id)}</h2>
-          </div>
-          <button onclick="closeEditSaleModal()" class="w-8 h-8 rounded-full bg-cafe-100 dark:bg-cafe-800 font-bold">✕</button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
-          <label class="text-xs font-bold text-stone-500">Fecha
-            <input type="date" value="${esc(editSaleState.date)}" onchange="editSaleState.date=this.value" class="mt-1 w-full px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm">
-          </label>
-          <label class="text-xs font-bold text-stone-500">Hora
-            <input type="time" value="${esc(editSaleState.time)}" onchange="editSaleState.time=this.value" class="mt-1 w-full px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm">
-          </label>
-          <label class="text-xs font-bold text-stone-500">Método de Pago
-            <select onchange="editSaleState.pay=this.value" class="mt-1 w-full px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm">
-              ${PAY.map(x => `<option value="${x.id}" ${editSaleState.pay === x.id ? 'selected' : ''}>${x.label}</option>`).join('')}
-            </select>
-          </label>
-        </div>
-
-        <div class="mb-4">
-          <label class="block text-xs font-bold uppercase text-stone-500 mb-2">Productos en esta venta:</label>
-          <div class="space-y-2 max-h-56 overflow-y-auto pr-1">
-            ${editSaleState.items.length ? editSaleState.items.map((l, idx) => `
-              <div class="p-2.5 rounded-xl bg-cafe-50 dark:bg-cafe-800/70 border border-cafe-200 dark:border-cafe-700 flex flex-col gap-2">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="min-w-0 flex-1">
-                    <div class="font-bold text-xs sm:text-sm truncate">${esc(l.n)}</div>
-                    <div class="text-[11px] text-stone-500">${esc([l.v, l.fl].filter(Boolean).join(' · ') || 'Estándar')} · ${m(l.p)} c/u</div>
-                  </div>
-                  <div class="flex items-center gap-1 bg-white dark:bg-cafe-900 rounded-lg border border-cafe-200 dark:border-cafe-700 p-0.5 shrink-0">
-                    <button onclick="editSaleQty(${idx},-1)" class="w-6 h-6 rounded font-bold">−</button>
-                    <span class="w-6 text-center font-extrabold text-xs">${l.q}</span>
-                    <button onclick="editSaleQty(${idx},1)" class="w-6 h-6 rounded font-bold">+</button>
-                  </div>
-                  <div class="font-extrabold text-xs sm:text-sm w-16 text-right shrink-0">${m(l.p * l.q)}</div>
-                </div>
-                <input value="${esc(l.note || '')}" oninput="editSaleState.items[${idx}].note=this.value" placeholder="Nota o detalle (ej. Fría, Caramelo...)" class="w-full text-xs px-2.5 py-1 rounded-lg border border-cafe-200 dark:border-cafe-700 bg-white dark:bg-cafe-900">
-              </div>`).join('') : '<p class="text-xs text-rose-600 font-semibold">La venta no tiene productos. Agrega al menos uno abajo.</p>'}
-          </div>
-        </div>
-
-        <div class="mb-4 p-3 rounded-xl bg-cafe-100/70 dark:bg-cafe-800 border border-cafe-200 dark:border-cafe-700">
-          <label class="block text-xs font-bold text-cafe-800 dark:text-gold-400 mb-1.5">+ Agregar otro producto a esta venta:</label>
-          <div class="flex gap-2">
-            <select onchange="editSaleState.addProdId=this.value" class="flex-1 px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-white dark:bg-cafe-900 text-xs sm:text-sm">
-              ${S.products.map(p => `<option value="${esc(p.id)}" ${editSaleState.addProdId === p.id ? 'selected' : ''}>${esc(p.n)} (${m(p.v[0]?.p || 0)})</option>`).join('')}
-            </select>
-            <button onclick="editSaleAddProd()" class="px-4 py-2 rounded-xl bg-cafe-600 text-white font-bold text-xs shrink-0">+ Agregar</button>
-          </div>
-        </div>
-
-        <div class="bg-cafe-900 text-white rounded-xl p-3 flex items-center justify-between mb-4">
-          <span class="text-xs font-bold text-gold-400 uppercase">Nuevo Total</span>
-          <span class="text-xl font-extrabold">${m(newTotal)}</span>
-        </div>
-
-        <div class="flex gap-2">
-          <button onclick="closeEditSaleModal()" class="px-4 py-3 rounded-xl bg-stone-200 dark:bg-cafe-800 font-bold text-xs sm:text-sm">Cancelar</button>
-          <button onclick="saveEditedSale()" ${editSaleState.items.length ? '' : 'disabled'} class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow-lg">
-            💾 Guardar Cambios en Venta
-          </button>
-        </div>
-      </div>
-    </div>`;
-}
-
-async function saveEditedSale() {
-  if (!editSaleState || !editSaleState.items.length) return;
-  const idx = S.sales.findIndex(x => String(x.id) === String(editSaleState.id));
-  if (idx === -1) return;
-
-  const updatedTotal = editSaleState.items.reduce((a, l) => a + l.p * l.q, 0);
-  const updatedSale = {
-    id: editSaleState.id,
-    date: editSaleState.date,
-    time: editSaleState.time,
-    pay: editSaleState.pay,
-    total: updatedTotal,
-    items: editSaleState.items.map(l => ({ ...l }))
-  };
-
-  S.sales[idx] = updatedSale;
-  closeEditSaleModal();
-  smartRefresh();
-  toast(`✅ Venta #${updatedSale.id} actualizada (${m(updatedTotal)})`);
-  await pushCloud({ action: 'editSale', sale: updatedSale });
-}
-
-const tkMini = s => `
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 py-3 border-b border-cafe-100 dark:border-cafe-800 last:border-0">
-    <div class="min-w-0">
-      <div class="flex items-center gap-2 flex-wrap">
-        <span class="font-extrabold text-sm text-cafe-600 dark:text-gold-400">ID #${esc(s.id)}</span>
-        <span class="text-xs px-2 py-0.5 rounded-full bg-cafe-100 dark:bg-cafe-800 font-medium">${esc(s.time)} · ${esc(s.pay)}</span>
-      </div>
-      <div class="text-xs text-stone-600 dark:text-stone-300 mt-1 line-clamp-2">${esc(sumT(s))}</div>
     </div>
-    <div class="flex sm:flex-col items-center sm:items-end justify-between shrink-0 gap-2">
-      <div class="font-extrabold text-base">${m(s.total)}</div>
-      <div class="flex gap-1.5 flex-wrap">
-        <button onclick="openEditSaleModal('${esc(s.id)}')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500 text-cafe-950 hover:bg-amber-400">✏️ Modificar</button>
-        <button onclick="printTicket('${esc(s.id)}')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-cafe-600 text-white hover:bg-cafe-500">🖨️ Ticket</button>
-        <button onclick="pdfTicket('${esc(s.id)}')" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-cafe-100 dark:bg-cafe-800 hover:bg-cafe-200">PDF</button>
-      </div>
-    </div>
-  </div>`;
 
-function drawToday() {
-  const el = $('today');
-  if (!el) return;
-  const ts = S.sales.filter(s => s.date == today());
-  const n = ts.reduce((a, s) => a + (s.items || []).reduce((b, l) => b + l.q, 0), 0);
-  el.innerHTML = `
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h2 class="text-sm sm:text-base font-extrabold">🧾 Ventas registradas hoy (${today()})</h2>
-      <span class="text-xs sm:text-sm font-extrabold text-cafe-600 dark:text-gold-400 bg-cafe-100 dark:bg-cafe-800 px-3 py-1 rounded-full">
-        Total hoy: ${m(sumS(ts))} (${ts.length} ventas · ${n} prod.)
-      </span>
-    </div>
-    ${ts.length ? ts.slice().reverse().slice(0, 10).map(tkMini).join('') : '<p class="text-xs sm:text-sm text-stone-500">Aún no se han registrado ventas hoy.</p>'}`;
-}
-const sumS = a => a.reduce((x, s) => x + s.total, 0);
-
-/* ============================================================================
-   PANTALLA EXCLUSIVA DEL CHEF (COMANDAS EN VIVO)
-   ============================================================================ */
-function vChef() {
-  return `
-    <div class="space-y-4">
-      <div class="bg-white dark:bg-cafe-900 p-4 sm:p-5 rounded-2xl border border-cafe-200 dark:border-cafe-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-gold-400">Pantalla de Cocina y Barra</span>
-          <h2 class="text-lg sm:text-2xl font-extrabold flex items-center gap-2">👨‍🍳 Órdenes del Chef</h2>
-        </div>
-        <div class="flex gap-2">
-          <button onclick="chefFilter='pendiente';drawChef()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
-            chefFilter === 'pendiente' ? 'bg-amber-500 text-cafe-950 shadow' : 'bg-cafe-100 dark:bg-cafe-800 text-stone-600 dark:text-stone-300'
-          }">🔥 Pendientes</button>
-          <button onclick="chefFilter='lista';drawChef()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
-            chefFilter === 'lista' ? 'bg-emerald-600 text-white shadow' : 'bg-cafe-100 dark:bg-cafe-800 text-stone-600 dark:text-stone-300'
-          }">✅ Listas / Entregadas</button>
-        </div>
-      </div>
-
-      <div id="chefOrdersGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
-    </div>
-  `;
-}
-
-function drawChef() {
-  const el = $('chefOrdersGrid');
-  if (!el) return;
-  const all = (S.chefOrders || []).slice();
-  const list = chefFilter === 'pendiente'
-    ? all.filter(o => o.status === 'pendiente')
-    : all.filter(o => o.status !== 'pendiente').reverse().slice(0, 30);
-
-  if (!list.length) {
-    el.innerHTML = `
-      <div class="col-span-full bg-white dark:bg-cafe-900 p-10 rounded-2xl border border-cafe-200 dark:border-cafe-800 text-center">
-        <div class="text-4xl mb-2">${chefFilter === 'pendiente' ? '✨' : '📋'}</div>
-        <p class="font-bold text-base text-cafe-900 dark:text-white">${chefFilter === 'pendiente' ? 'No hay órdenes pendientes por preparar' : 'Aún no hay órdenes marcadas como listas'}</p>
-        <p class="text-xs text-stone-500 mt-1">Cuando un mesero envíe una orden, aparecerá aquí automáticamente sin recargar.</p>
-      </div>`;
-    return;
-  }
-
-  el.innerHTML = list.map(o => `
-    <div class="bg-white dark:bg-cafe-900 rounded-2xl border-2 ${o.status === 'pendiente' ? 'border-amber-500' : 'border-emerald-600/50'} p-4 sm:p-5 shadow-md flex flex-col justify-between">
-      <div>
-        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-cafe-200 dark:border-cafe-800">
-          <div>
-            <span class="text-xs font-extrabold uppercase px-2.5 py-1 rounded-full ${o.status === 'pendiente' ? 'bg-amber-500 text-cafe-950' : 'bg-emerald-600 text-white'}">
-              Orden #${o.no || o.id}
-            </span>
-            <span class="text-xs text-stone-500 ml-2 font-semibold">🕒 ${esc(o.time)} · ${esc(o.date)}</span>
-          </div>
-          <button onclick="ask('co${o.id}',()=>delChefOrder('${esc(o.id)}'))" class="text-xs font-bold text-rose-600 px-2 py-1 rounded-lg hover:bg-rose-50">${isArm('co' + o.id) ? '¿Borrar?' : '✕'}</button>
-        </div>
-
-        ${o.extraNote ? `
-          <div class="mb-3 p-3 rounded-xl bg-amber-100/90 dark:bg-amber-950/60 border border-amber-400 text-amber-950 dark:text-amber-200 text-xs sm:text-sm font-bold">
-            📌 Nota del mesero: ${esc(o.extraNote)}
-          </div>` : ''}
-
-        <div class="space-y-2.5 mb-4">
-          ${(o.items || []).map(l => `
-            <div class="p-2.5 rounded-xl bg-cafe-50 dark:bg-cafe-800/70 border border-cafe-200 dark:border-cafe-700">
-              <div class="flex items-start gap-2">
-                <span class="px-2 py-0.5 rounded-lg bg-cafe-900 text-gold-400 font-extrabold text-sm shrink-0">${l.q}×</span>
-                <div class="min-w-0">
-                  <div class="font-extrabold text-sm sm:text-base text-cafe-900 dark:text-white leading-tight">${esc(l.n)}</div>
-                  ${(l.v || l.fl) ? `<div class="text-xs font-semibold text-cafe-600 dark:text-gold-400 mt-0.5">${esc([l.v, l.fl].filter(Boolean).join(' · '))}</div>` : ''}
-                  ${l.note ? `<div class="text-xs font-bold text-rose-600 dark:text-rose-400 mt-1">⚠️ ${esc(l.note)}</div>` : ''}
-                </div>
-              </div>
-            </div>`).join('')}
-        </div>
-      </div>
-
-      ${o.status === 'pendiente'
-        ? `<button onclick="completeChefOrder('${esc(o.id)}')" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow transition">
-            ✅ Marcar Orden Lista
-          </button>`
-        : `<div class="text-center text-xs font-bold text-emerald-600 dark:text-emerald-400 py-2">✔️ Orden completada</div>`
-      }
-    </div>
-  `).join('');
-}
-
-function completeChefOrder(id) {
-  const o = (S.chefOrders || []).find(x => String(x.id) === String(id));
-  if (!o) return;
-  o.status = 'lista';
-  o.delivered = false;
-  notifiedReadyIds.add(String(id));
-  updateChefBadge();
-  nav();
-  drawChef();
-  toast(`✅ Orden #${o.no || ''} marcada como lista (mesero notificado)`);
-  pushCloud({ action: 'updateChefOrder', id: String(id), status: 'lista' });
-}
-
-function delChefOrder(id) {
-  S.chefOrders = (S.chefOrders || []).filter(x => String(x.id) !== String(id));
-  updateChefBadge();
-  nav();
-  drawChef();
-  pushCloud({ action: 'delChefOrder', id: String(id) });
-}
-
-/* ============================================================================
-2. PESTAÑA REPORTES Y VENTAS DE LA SEMANA
-   ============================================================================ */
-function range() {
-  if (per == 'day') return [ref, ref];
-  if (per == 'week') { const a = monday(ref); return [a, add(a, 6)]; }
-  const d = dt(ref);
-  return [iso(new Date(d.getFullYear(), d.getMonth(), 1)), iso(new Date(d.getFullYear(), d.getMonth() + 1, 0))];
-}
-const inR = (a, b) => S.sales.filter(s => s.date >= a && s.date <= b);
-function shift(n) {
-  const d = dt(ref);
-  if (per == 'day') ref = add(ref, n);
-  else if (per == 'week') ref = add(ref, 7 * n);
-  else ref = iso(new Date(d.getFullYear(), d.getMonth() + n, 1));
-  render();
-}
-function verEstaSemana() {
-  per = 'week';
-  ref = today();
-  render();
-  toast('Mostrando ventas de esta semana (Lunes a Domingo)');
-}
-function grp(ls, f) {
-  const o = {};
-  ls.forEach(l => { const k = f(l); o[k] = o[k] || { q: 0, t: 0 }; o[k].q += l.q; o[k].t += l.p * l.q; });
-  return Object.entries(o).sort((x, y) => y[1].t - x[1].t);
-}
-const gt = (ls, f, t, h) => `
-  <div class="bg-white dark:bg-cafe-900 p-4 sm:p-5 rounded-2xl border border-cafe-200 dark:border-cafe-800 shadow-sm">
-    <h2 class="text-sm sm:text-base font-extrabold mb-3">${t}</h2>
-    ${ls.length ? `<div class="overflow-x-auto"><table class="w-full text-xs sm:text-sm">
-      <thead><tr class="border-b border-cafe-200 dark:border-cafe-800 text-left text-xs text-stone-500"><th class="pb-2">${h}</th><th class="pb-2">Vendidos</th><th class="pb-2 text-right">Total</th></tr></thead>
-      <tbody>${grp(ls, f).map(([n, v]) => `<tr class="border-b border-cafe-100 dark:border-cafe-800/60"><td class="py-2 font-medium">${esc(n)}</td><td class="py-2">${v.q}</td><td class="py-2 text-right font-bold">${m(v.t)}</td></tr>`).join('')}</tbody>
-    </table></div>` : '<p class="text-xs sm:text-sm text-stone-500">Sin ventas en este periodo.</p>'}
-  </div>`;
-
-function vRep() {
-  const [a, b] = range(), r = inR(a, b), tot2 = sumS(r), ls = r.flatMap(s => s.items || []), q = ls.reduce((x, l) => x + l.q, 0);
-  const w = monday(ref), sw = sumS(inR(w, add(w, 6))), sd = sumS(inR(ref, ref)), dm = dt(ref);
-  const sm = sumS(inR(iso(new Date(dm.getFullYear(), dm.getMonth(), 1)), iso(new Date(dm.getFullYear(), dm.getMonth() + 1, 0))));
-
-  const tp = getTepicNow();
-  const refDow = dt(ref).getDay();
-  let tuesdayStart;
-  if (ref === tp.dateStr && refDow === 0 && tp.hour >= 12) {
-    tuesdayStart = add(ref, 2);
-  } else if (refDow === 0) {
-    tuesdayStart = add(ref, -5);
-  } else if (refDow === 1) {
-    tuesdayStart = add(ref, 1);
-  } else {
-    tuesdayStart = add(ref, -(refDow - 2));
-  }
-
-  const dayNames = ['Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
-  const days = dayNames.map((name, i) => {
-    const d = add(tuesdayStart, i);
-    const salesOfDay = S.sales.filter(s => s.date === d && !(d === tp.dateStr && i === 5 && tp.hour >= 12 && s.time < '12:00'));
-    return { name, d, t: sumS(salesOfDay) };
-  });
-  const mx = Math.max(1, ...days.map(x => x.t));
-
-  const byDay = {}; r.forEach(s => { byDay[s.date] = byDay[s.date] || { n: 0, t: 0 }; byDay[s.date].n++; byDay[s.date].t += s.total; });
-  const pays = {}; r.forEach(s => { pays[s.pay] = pays[s.pay] || { n: 0, t: 0 }; pays[s.pay].n++; pays[s.pay].t += s.total; });
-
-  return `
-    <div class="space-y-4 sm:space-y-5">
-      <div class="bg-white dark:bg-cafe-900 p-4 sm:p-5 rounded-2xl border border-cafe-200 dark:border-cafe-800 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div class="flex flex-wrap gap-2">
-            <button onclick="verEstaSemana()" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-cafe-600 hover:bg-cafe-500 text-white font-bold text-xs sm:text-sm shadow">
-              📅 Ver Ventas de Esta Semana
-            </button>
-            <button onclick="exportarExcelCompleto()" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow">
-              📥 Descargar Excel (.xls)
-            </button>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="shift(-1)" class="px-3 py-1.5 sm:py-2 rounded-xl bg-cafe-100 dark:bg-cafe-800 font-bold">‹</button>
-            <input type="date" value="${ref}" onchange="ref=this.value||today();render()" class="px-2.5 sm:px-3 py-1.5 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm">
-            <button onclick="shift(1)" class="px-3 py-1.5 sm:py-2 rounded-xl bg-cafe-100 dark:bg-cafe-800 font-bold">›</button>
-          </div>
-        </div>
-
-        <div class="flex gap-2 mb-4">
-          ${['day', 'week', 'month'].map(k => `
-            <button onclick="per='${k}';render()" class="px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-bold transition ${
-              per == k ? 'bg-cafe-900 text-gold-400' : 'bg-cafe-100 dark:bg-cafe-800 text-stone-600 dark:text-stone-300'
-            }">${{ day: 'Por Día', week: 'Por Semana', month: 'Por Mes' }[k]}</button>`).join('')}
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="p-3.5 sm:p-4 rounded-xl bg-cafe-50 dark:bg-cafe-800/60 border border-cafe-200 dark:border-cafe-700">
-            <div class="text-xs font-semibold text-stone-500">Ventas del Día (${ref})</div>
-            <div class="text-xl sm:text-2xl font-extrabold text-cafe-900 dark:text-white mt-1">${m(sd)}</div>
-          </div>
-          <div class="p-3.5 sm:p-4 rounded-xl bg-cafe-100/80 dark:bg-cafe-800 border-2 border-cafe-500">
-            <div class="text-xs font-bold text-cafe-700 dark:text-gold-400">Ventas de la Semana (Lun–Dom)</div>
-            <div class="text-xl sm:text-2xl font-extrabold text-cafe-900 dark:text-white mt-1">${m(sw)}</div>
-          </div>
-          <div class="p-3.5 sm:p-4 rounded-xl bg-cafe-50 dark:bg-cafe-800/60 border border-cafe-200 dark:border-cafe-700">
-            <div class="text-xs font-semibold text-stone-500">Ventas del Mes</div>
-            <div class="text-xl sm:text-2xl font-extrabold text-cafe-900 dark:text-white mt-1">${m(sm)}</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
-        <div class="bg-white dark:bg-cafe-900 p-4 sm:p-5 rounded-2xl border border-cafe-200 dark:border-cafe-800 shadow-sm">
-          <h2 class="text-sm sm:text-base font-extrabold mb-1">Resumen: ${a}${a != b ? ' al ' + b : ''}</h2>
-          <div class="text-2xl sm:text-3xl font-extrabold text-cafe-600 dark:text-gold-400 my-2">${m(tot2)}</div>
-          <p class="text-xs sm:text-sm text-stone-500">${q} productos vendidos · ${r.length} ventas · Promedio por venta: <b>${m(r.length ? tot2 / r.length : 0)}</b></p>
-        </div>
-
-        <div class="bg-white dark:bg-cafe-900 p-4 sm:p-5 rounded-2xl border border-cafe-200 dark:border-cafe-800 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2 class="text-sm sm:text-base font-extrabold">Comportamiento (Martes a Domingo)</h2>
-            <span class="text-[11px] font-semibold text-stone-400">Reinicio Dom 12:00 PM</span>
-          </div>
-          <div class="flex items-end gap-1.5 sm:gap-2 h-28 pt-4">
-            ${days.map(x => `
-              <div class="flex-1 flex flex-col items-center gap-1 min-w-0">
-                <span class="text-[10px] font-bold text-stone-500 truncate">${x.t ? '$' + Math.round(x.t) : '$0'}</span>
-                <div class="w-full bg-cafe-600 dark:bg-gold-400 rounded-t-md transition-all" style="height:${Math.max(4, x.t / mx * 75)}px"></div>
-                <span class="text-[10px] sm:text-[11px] font-bold text-cafe-800 dark:text-stone-300 truncate">${x.name}</span>
-              </div>`).join('')}
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-        ${per != 'day' ? `
-          <div class="bg-white dark:bg-cafe-900 p-4 sm:p-5 rounded-2xl border border-cafe-200 dark:border-cafe-800 shadow-sm">
-            <h2 class="text-sm sm:text-base font-extrabold mb-3">Desglose por día</h2>
-            ${r.length ? `<table class="w-full text-xs sm:text-sm">
-              <thead><tr class="border-b border-cafe-200 dark:border-cafe-800 text-left text-xs text-stone-500"><th class="pb-2">Fecha</th><th class="pb-2">Ventas</th><th class="pb-2 text-right">Total</th></tr></thead>
-              <tbody>${Object.keys(byDay).sort().map(d => `<tr class="border-b border-cafe-100 dark:border-cafe-800/60"><td class="py-2">${d}</td><td class="py-2">${byDay[d].n}</td><td class="py-2 text-right font-bold">${m(byDay[d].t)}</td></tr>`).join('')}</tbody>
-            </table>` : '<p class="text-xs sm:text-sm text-stone-500">Sin ventas.</p>'}
-          </div>` : ''}
-
-        <div class="bg-white dark:bg-cafe-900 p-4 sm:p-5 rounded-2xl border border-cafe-200 dark:border-cafe-800 shadow-sm">
-          <h2 class="text-sm sm:text-base font-extrabold mb-3">Por método de pago</h2>
-          ${r.length ? `<table class="w-full text-xs sm:text-sm">
-            <thead><tr class="border-b border-cafe-200 dark:border-cafe-800 text-left text-xs text-stone-500"><th class="pb-2">Método</th><th class="pb-2">Ventas</th><th class="pb-2 text-right">Total</th></tr></thead>
-            <tbody>${Object.entries(pays).map(([k, v]) => `<tr class="border-b border-cafe-100 dark:border-cafe-800/60"><td class="py-2 font-medium">${esc(k)}</td><td class="py-2">${v.n}</td><td class="py-2 text-right font-bold">${m(v.t)}</td></tr>`).join('')}</tbody>
-          </table>` : '<p class="text-xs sm:text-sm text-stone-500">Sin ventas.</p>'}
-        </div>
-
-        ${gt(ls, l => SEC[l.sec]?.label || l.sec, 'Ventas por área', 'Área')}
-        ${gt(ls, l => l.n, 'Productos más vendidos', 'Producto')}
-      </div>
-    </div>`;
-}
-
-/* ============================================================================
-3. PESTAÑA INVENTARIO
-   ============================================================================ */
-function vInv() {
-  const low = S.inv.filter(x => x.q <= x.min).length;
-  return `
-    <div class="bg-white dark:bg-cafe-900 p-4 sm:p-5 rounded-2xl border border-cafe-200 dark:border-cafe-800 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold">📦 Control de Inventario ${low ? `<span class="ml-2 text-xs px-2.5 py-1 rounded-full bg-rose-600 text-white">${low} bajo${low > 1 ? 's' : ''}</span>` : ''}</h2>
-          <p class="text-xs text-stone-500 mt-0.5">Cualquier ajuste se guarda automáticamente y se ve en todos los dispositivos.</p>
-        </div>
-        <button onclick="exportarExcelCompleto()" class="px-3.5 sm:px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow">
-          📥 Descargar Inventario y Ventas (Excel)
-        </button>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-xs sm:text-sm min-w-[540px]">
-          <thead>
-            <tr class="border-b border-cafe-200 dark:border-cafe-800 text-left text-xs text-stone-500">
-              <th class="pb-2.5">Insumo</th>
-              <th class="pb-2.5">Existencia Actual</th>
-              <th class="pb-2.5">Mínimo Alerta</th>
-              <th class="pb-2.5">Sumar / Restar Rápido</th>
-              <th class="pb-2.5"></th>
-            </tr>
-          </thead>
-          <tbody>
-            ${S.inv.map((x, i) => {
-              const isLow = x.q <= x.min;
-              return `
-                <tr class="border-b border-cafe-100 dark:border-cafe-800/60">
-                  <td class="py-2.5 font-bold">${esc(x.n)} ${isLow ? '<span class="ml-1 text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold">⚠️ Bajo</span>' : ''}</td>
-                  <td class="py-2.5">
-                    <input type="number" step="any" value="${x.q}" onchange="setInv(${i},'q',this.value)" class="w-20 sm:w-24 px-2.5 py-1.5 rounded-lg border ${isLow ? 'border-rose-500 text-rose-600 font-bold' : 'border-cafe-200 dark:border-cafe-700'} bg-cafe-50 dark:bg-cafe-800">
-                    <span class="text-xs text-stone-500 ml-1">${esc(x.u)}</span>
-                  </td>
-                  <td class="py-2.5">
-                    <input type="number" step="any" value="${x.min}" onchange="setInv(${i},'min',this.value)" class="w-16 sm:w-20 px-2.5 py-1.5 rounded-lg border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800">
-                  </td>
-                  <td class="py-2.5">
-                    <div class="flex items-center gap-1">
-                      <button onclick="adj(${i},-1)" class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-bold">−</button>
-                      <input id="ia${i}" type="number" step="any" placeholder="1" class="w-14 sm:w-16 text-center px-2 py-1 rounded-lg border border-cafe-200 dark:border-cafe-700 bg-white dark:bg-cafe-900">
-                      <button onclick="adj(${i},1)" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">+</button>
+    <!-- Barra de Navegación Sticky -->
+    <nav class="sticky top-0 z-40 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sapphire-600 to-cyan-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
                     </div>
-                  </td>
-                  <td class="py-2.5 text-right">
-                    <button onclick="ask('i${i}',()=>delInv(${i}))" class="text-xs font-bold text-rose-600 px-2 py-1 rounded-lg hover:bg-rose-50">${isArm('i' + i) ? '¿Confirmar?' : '✕'}</button>
-                  </td>
-                </tr>`;
-            }).join('')}
-          </tbody>
-        </table>
-      </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold text-slate-900 tracking-tight block leading-none">Lumina</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-sapphire-700 font-semibold">Dental Studio</span>
+                    </div>
+                </a>
 
-      <div class="mt-6 pt-4 border-t border-cafe-200 dark:border-cafe-800">
-        <h3 class="text-xs font-bold uppercase text-cafe-600 dark:text-gold-400 mb-2">Agregar nuevo insumo al inventario</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
-          <input id="in" placeholder="Nombre (ej. Leche deslactosada)" class="sm:col-span-2 px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm">
-          <input id="iq" type="number" placeholder="Cantidad" class="px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm">
-          <input id="iu" placeholder="Unidad (L, kg, pzas)" class="px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm">
-          <button onclick="addInv()" class="px-4 py-2 rounded-xl bg-cafe-600 hover:bg-cafe-500 text-white font-bold text-xs sm:text-sm">+ Agregar</button>
-        </div>
-        <input id="im" type="hidden" value="1">
-      </div>
-    </div>`;
-}
-function setInv(i, k, v) { const x = parseFloat(v); if (isNaN(x) || x < 0) { render(); return; } S.inv[i][k] = x; render(); pushCloud({ action: 'syncInv', inv: S.inv }); }
-function adj(i, s) { const v = parseFloat($('ia' + i).value), a = isNaN(v) ? 1 : v, x = S.inv[i]; x.q = Math.max(0, +(x.q + s * a).toFixed(2)); render(); pushCloud({ action: 'syncInv', inv: S.inv }); }
-function delInv(i) { S.inv.splice(i, 1); render(); pushCloud({ action: 'syncInv', inv: S.inv }); }
-function addInv() { const n = $('in').value.trim(); if (!n) return; S.inv.push({ n, q: +$('iq').value || 0, u: $('iu').value.trim() || 'pzas', min: 1 }); render(); pushCloud({ action: 'syncInv', inv: S.inv }); }
+                <!-- Links Desktop -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#servicios" class="hover:text-sapphire-600 transition">Servicios</a>
+                    <a href="#galeria" class="hover:text-sapphire-600 transition">Resultados</a>
+                    <a href="#asistente-ia" class="hover:text-sapphire-600 transition flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Asistente IA
+                    </a>
+                    <a href="#testimonios" class="hover:text-sapphire-600 transition">Testimonios</a>
+                    <a href="#contacto" class="hover:text-sapphire-600 transition">Ubicación</a>
+                </div>
 
-/* ============================================================================
-4. PESTAÑA EDITAR MENÚ
-   ============================================================================ */
-const row = p => {
-  const imgUrl = getProdImg(p);
-  const fallbackUrl = CAT_FALLBACK[p.cat] || CAT_FALLBACK['Café'];
-  return `
-  <tr class="border-b border-cafe-100 dark:border-cafe-800/60">
-    <td class="py-2 pr-2 w-12">
-      <img src="${esc(imgUrl)}" alt="${esc(p.n)}" onerror="this.onerror=null;this.src='${esc(fallbackUrl)}'" class="w-10 h-10 rounded-lg object-cover border border-cafe-200 dark:border-cafe-700">
-    </td>
-    <td class="py-2 pr-2">
-      <input value="${esc(p.n)}" onchange="setN('${p.id}',this.value)" class="w-full min-w-[150px] px-2.5 py-1.5 rounded-lg border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 font-semibold text-xs sm:text-sm">
-    </td>
-    <td class="py-2">
-      <div class="flex flex-wrap gap-2">
-        ${p.v.map((x, i) => `
-          <label class="inline-flex items-center gap-1.5 text-xs bg-cafe-50 dark:bg-cafe-800 px-2.5 py-1 rounded-lg border border-cafe-200 dark:border-cafe-700">
-            <span class="font-medium text-stone-500">${esc(x.n || 'Precio')}: $</span>
-            <input type="number" step="any" value="${x.p}" onchange="setP('${p.id}',${i},this.value)" class="w-14 sm:w-16 font-bold bg-transparent focus:outline-none">
-          </label>`).join('')}
-      </div>
-    </td>
-    <td class="py-2 text-right">
-      <button onclick="ask('p${p.id}',()=>delP('${p.id}'))" class="text-xs font-bold text-rose-600 px-2 py-1 rounded-lg hover:bg-rose-50">${isArm('p' + p.id) ? '¿Borrar?' : '✕'}</button>
-    </td>
-  </tr>`;
-};
-
-function vMenu() {
-  let h = '';
-  const cats = [...new Set(S.products.map(p => p.cat))];
-  for (const [k, info] of Object.entries(SEC)) {
-    h += `
-      <div class="bg-white dark:bg-cafe-900 p-4 sm:p-5 rounded-2xl border border-cafe-200 dark:border-cafe-800 shadow-sm mb-5">
-        <h2 class="text-base sm:text-lg font-extrabold mb-3">${info.icon} ${info.label}</h2>
-        ${groupBy(S.products.filter(p => p.sec == k)).map(o => `
-          <h3 class="text-xs font-bold uppercase tracking-wider text-cafe-600 dark:text-gold-400 mt-4 mb-2">${esc(o.g)}</h3>
-          <div class="overflow-x-auto"><table class="w-full min-w-[460px]">${o.a.map(row).join('')}</table></div>`).join('') || '<p class="text-sm text-stone-500">Sin productos.</p>'}
-      </div>`;
-  }
-  return `
-    <div class="bg-cafe-100/80 dark:bg-cafe-800/80 p-3.5 rounded-xl text-xs text-cafe-900 dark:text-gold-400 font-medium mb-5">
-      💡 Cambia cualquier nombre o precio directamente y se actualizará al instante en todos los celulares, tablets o PC conectados.
-    </div>
-    ${h}
-    <div class="bg-white dark:bg-cafe-900 p-4 sm:p-5 rounded-2xl border border-cafe-200 dark:border-cafe-800 shadow-sm mb-5">
-      <h2 class="text-base font-extrabold mb-3">➕ Agregar nuevo producto al menú</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <label class="text-xs font-bold text-stone-500">Área
-          <select id="as" class="mt-1 w-full px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm"><option value="cafe">Cafetería</option><option value="snacks">Snacks y Comida</option></select>
-        </label>
-        <label class="text-xs font-bold text-stone-500">Tipo (si es Snack)
-          <select id="asub" class="mt-1 w-full px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm"><option>Dulces</option><option>Salados</option></select>
-        </label>
-        <label class="text-xs font-bold text-stone-500">Categoría
-          <input id="ac" list="cl" placeholder="Ej. Crepas" class="mt-1 w-full px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm">
-        </label>
-        <label class="text-xs font-bold text-stone-500">Nombre del producto
-          <input id="an" placeholder="Ej. Crepa Oreo" class="mt-1 w-full px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm">
-        </label>
-        <label class="text-xs font-bold text-stone-500">Precio ($)
-          <input id="ap" type="number" step="any" placeholder="85" class="mt-1 w-full px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm">
-        </label>
-        <label class="text-xs font-bold text-stone-500">Opciones (opcional)
-          <input id="av" placeholder="Caliente=45, Fría=50" class="mt-1 w-full px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm">
-        </label>
-        <label class="text-xs font-bold text-stone-500">Descripción (opcional)
-          <input id="ad" placeholder="Ingredientes..." class="mt-1 w-full px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm">
-        </label>
-        <label class="text-xs font-bold text-stone-500">URL de imagen (opcional)
-          <input id="aimg" placeholder="https://..." class="mt-1 w-full px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm">
-        </label>
-        <label class="text-xs font-bold text-stone-500">Pedir sabor
-          <select id="af" class="mt-1 w-full px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm"><option value="">No</option><option value="sabor">Sabor de café</option><option value="chai">Sabor de chai</option></select>
-        </label>
-      </div>
-      <datalist id="cl">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
-      <button onclick="addProd()" class="mt-4 px-5 py-2.5 rounded-xl bg-cafe-600 hover:bg-cafe-500 text-white font-bold text-xs sm:text-sm shadow">Guardar Producto</button>
-    </div>`;
-}
-function setN(id, v) { v = v.trim(); const p = pById(id); if (p && v) { p.n = v; pushCloud({ action: 'syncProducts', products: S.products }); } else render(); }
-function setP(id, i, v) { const x = parseFloat(v); if (isNaN(x) || x < 0) { render(); return; } pById(id).v[i].p = x; pushCloud({ action: 'syncProducts', products: S.products }); }
-function delP(id) { S.products = S.products.filter(p => p.id != id); render(); pushCloud({ action: 'syncProducts', products: S.products }); }
-function addProd() {
-  const g = i => $(i).value.trim(), n = g('an');
-  if (!n) { toast('Escribe el nombre del producto'); return; }
-  const s = g('as'), sb = s == 'snacks' ? g('asub') : '', c = g('ac') || 'Otros';
-  let v = [];
-  if (g('av')) v = g('av').split(',').map(x => { const [a, b] = x.split('='); return { n: (a || '').trim(), p: parseFloat(b) }; }).filter(x => x.n && !isNaN(x.p));
-  if (!v.length) { const pr = parseFloat(g('ap')); if (isNaN(pr)) { toast('Escribe el precio'); return; } v = [{ n: '', p: pr }]; }
-  const img = g('aimg') || PROD_IMGS[n] || CAT_FALLBACK[c] || '';
-  S.products.push({ id: 'u' + Date.now(), sec: s, sub: sb, cat: c, n, d: g('ad'), tag: '', img, v, fl: g('af') || null });
-  render(); toast('Producto agregado al menú'); pushCloud({ action: 'syncProducts', products: S.products });
-}
-
-/* ============================================================================
-5. PESTAÑA HISTORIAL, IMPRESIÓN, EDICIÓN Y DESCARGA EXCEL
-   ============================================================================ */
-function exportarExcelCompleto() {
-  const xmlEsc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const rowXml = arr => '<Row>' + arr.map(c => {
-    const isNum = typeof c === 'number' && !isNaN(c);
-    return `<Cell><Data ss:Type="${isNum ? 'Number' : 'String'}">${xmlEsc(c)}</Data></Cell>`;
-  }).join('') + '</Row>';
-
-  const vRows = [rowXml(['ID_Venta', 'Fecha', 'Hora', 'Metodo_Pago', 'Total_Venta', 'Productos_Vendidos'])];
-  S.sales.forEach(s => {
-    vRows.push(rowXml([
-      String(s.id), s.date, s.time, s.pay, Number(s.total), sumT(s)
-    ]));
-  });
-
-  const iRows = [rowXml(['Insumo', 'Existencia_Actual', 'Unidad', 'Minimo_Alerta', 'Estado'])];
-  S.inv.forEach(x => {
-    iRows.push(rowXml([x.n, Number(x.q), x.u, Number(x.min), x.q <= x.min ? 'BAJO' : 'OK']));
-  });
-
-  const pRows = [rowXml(['ID', 'Area', 'Subgrupo', 'Categoria', 'Producto', 'Descripcion', 'Etiqueta', 'Precios'])];
-  S.products.forEach(p => {
-    const vars = p.v.map(v => (v.n ? v.n + ': ' : '') + '$' + v.p).join(' | ');
-    pRows.push(rowXml([p.id, SEC[p.sec]?.label || p.sec, p.sub || '', p.cat, p.n, p.d || '', p.tag || '', vars]));
-  });
-
-  const workbook = `<?xml version="1.0" encoding="UTF-8"?>
-<?mso-application progid="Excel.Sheet"?>
-<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
- xmlns:o="urn:schemas-microsoft-com:office:office"
- xmlns:x="urn:schemas-microsoft-com:office:excel"
- xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
- <Worksheet ss:Name="Ventas"><Table>${vRows.join('')}</Table></Worksheet>
- <Worksheet ss:Name="Inventario"><Table>${iRows.join('')}</Table></Worksheet>
- <Worksheet ss:Name="Catalogo_Productos"><Table>${pRows.join('')}</Table></Worksheet>
-</Workbook>`;
-
-  dl('Momentos_Snacks_BaseDatos_' + today() + '.xls', workbook, 'application/vnd.ms-excel');
-  toast('📥 Base de datos descargada en Excel');
-}
-
-const tkFull = s => `
-  <div class="p-3.5 sm:p-4 rounded-2xl border border-cafe-200 dark:border-cafe-800 bg-cafe-50/50 dark:bg-cafe-800/40 mb-3">
-    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-cafe-200 dark:border-cafe-700">
-      <div class="flex items-center gap-2">
-        <span class="font-extrabold text-sm sm:text-base text-cafe-600 dark:text-gold-400">ID #${esc(s.id)}</span>
-        <span class="text-xs text-stone-500">${esc(s.date)} · ${esc(s.time)} · <b>${esc(s.pay)}</b></span>
-      </div>
-      <div class="flex items-center gap-1.5 flex-wrap">
-        <span class="font-extrabold text-sm sm:text-base mr-1">${m(s.total)}</span>
-        <button onclick="openEditSaleModal('${esc(s.id)}')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-cafe-950 text-xs font-bold hover:bg-amber-400">✏️ Modificar</button>
-        <button onclick="printTicket('${esc(s.id)}')" class="px-2.5 py-1 rounded-lg bg-cafe-600 text-white text-xs font-bold hover:bg-cafe-500">🖨️ Imprimir</button>
-        <button onclick="pdfTicket('${esc(s.id)}')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-cafe-900 border border-cafe-200 dark:border-cafe-700 text-xs font-bold">PDF</button>
-        <button onclick="ask('s${s.id}',()=>delSale('${esc(s.id)}'))" class="px-2.5 py-1 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50">${isArm('s' + s.id) ? '¿Borrar?' : '✕'}</button>
-      </div>
-    </div>
-    <table class="w-full text-xs sm:text-sm">
-      ${(s.items || []).map(l => `
-        <tr>
-          <td class="py-1 font-bold w-8 sm:w-10">${l.q}×</td>
-          <td class="py-1">
-            <span class="font-semibold">${esc(l.n)}</span>
-            ${ld0(l) ? `<div class="text-xs text-stone-500">${esc(ld0(l))}</div>` : ''}
-          </td>
-          <td class="py-1 text-right font-semibold">${m(l.p * l.q)}</td>
-        </tr>`).join('')}
-    </table>
-  </div>`;
-
-function delSale(id) {
-  S.sales = S.sales.filter(s => String(s.id) !== String(id));
-  render();
-  pushCloud({ action: 'delSale', id: String(id) });
-}
-
-function printTicket(id) {
-  const s = S.sales.find(x => String(x.id) === String(id));
-  if (!s) return;
-  const pa = $('printArea');
-  pa.innerHTML = `
-    <div style="text-align:center;margin-bottom:6px;">
-      <div style="font-size:16px;font-weight:bold;letter-spacing:1px;">MOMENTOS SNACKS</div>
-      <div style="font-size:10px;">Tepic, Nayarit · Tel. 311 246 2101</div>
-    </div>
-    <div style="border-top:1px dashed #000;border-bottom:1px dashed #000;padding:4px 0;margin-bottom:6px;font-size:11px;">
-      <div><b>Venta ID #${esc(s.id)}</b></div>
-      <div>Fecha: ${esc(s.date)} ${esc(s.time)}</div>
-      <div>Pago: ${esc(s.pay)}</div>
-    </div>
-    <div style="border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:6px;">
-      ${(s.items || []).map(l => {
-        const extra = [l.v, l.fl, l.note ? '"' + l.note + '"' : ''].filter(Boolean).join(' - ');
-        return `
-          <div style="margin-bottom:4px;">
-            <div style="display:flex;justify-content:space-between;font-weight:bold;">
-              <span>${l.q}x ${esc(l.n)}</span>
-              <span>${m(l.p * l.q)}</span>
+                <!-- CTA Header -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openAIChat()" class="bg-slate-900 hover:bg-sapphire-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm hover:shadow-md transition-all flex items-center gap-2">
+                        <i data-lucide="bot" class="w-4 h-4"></i>
+                        <span>Agendar Cita</span>
+                    </button>
+                </div>
             </div>
-            ${extra ? `<div style="font-size:10px;padding-left:8px;">${esc(extra)}</div>` : ''}
-            ${l.q > 1 ? `<div style="font-size:10px;padding-left:8px;">(${l.q} x ${m(l.p)} c/u)</div>` : ''}
-          </div>`;
-      }).join('')}
+        </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <section class="relative overflow-hidden bg-white pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Decoración sutil de fondo -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-sapphire-50 blur-3xl opacity-70 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-cyan-50 blur-3xl opacity-70 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Texto Hero -->
+                <div class="lg:col-span-6 space-y-7 reveal active">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sapphire-50 border border-sapphire-100 text-sapphire-700 text-xs font-semibold tracking-wide uppercase">
+                        <i data-lucide="award" class="w-3.5 h-3.5 text-gold-400"></i>
+                        Odontología Estética & Digital
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.12]">
+                        Diseñamos la <span class="text-transparent bg-clip-text bg-gradient-to-r from-sapphire-600 to-cyan-500 italic">sonrisa</span> que siempre imaginaste.
+                    </h1>
+
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
+                        Atención odontológica sin dolor con tecnología de vanguardia. Resuelve tus dudas y agenda tu cita en segundos con nuestro nuevo <strong>Asistente Dental con Inteligencia Artificial</strong>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <button onclick="openAIChat()" class="bg-sapphire-600 hover:bg-sapphire-700 text-white px-7 py-3.5 rounded-full font-semibold shadow-lg shadow-sapphire-600/25 hover:shadow-xl transition-all flex items-center justify-center gap-2.5">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            Agendar con IA
+                        </button>
+                        <a href="#galeria" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 px-7 py-3.5 rounded-full font-semibold transition-all flex items-center justify-center gap-2">
+                            Ver Resultados
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Mini Métricas -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-100">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">+2,500</p>
+                            <p class="text-xs text-slate-500 font-medium">Sonrisas creadas</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">4.9/5</p>
+                            <p class="text-xs text-slate-500 font-medium">Calificación real</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">100%</p>
+                            <p class="text-xs text-slate-500 font-medium">Sin dolor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Imagen Hero -->
+                <div class="lg:col-span-6 relative reveal active">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80" 
+                             alt="Clínica Dental Moderna" 
+                             class="w-full h-[420px] sm:h-[500px] object-cover hover:scale-105 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+                        
+                        <!-- Tarjeta flotante sobre la foto -->
+                        <div class="absolute bottom-5 left-5 right-5 sm:right-auto bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Agenda Inteligente 24/7</p>
+                                <p class="text-sm font-bold text-slate-900">Citas disponibles hoy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios y Precios -->
+    <section id="servicios" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-sapphire-600 font-semibold text-xs uppercase tracking-[0.2em]">Nuestros Tratamientos</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Servicios de Alta Especialidad</h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">Precios transparentes y planes de pago accesibles. Selecciona un tratamiento para agendar directamente con el asistente.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Servicio 1 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 reveal flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sapphire-50 text-sapphire-600 flex items-center justify-center mb-5 group-hover:bg-sapphire-600 group-hover:text-white transition">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Limpieza Dental Ultrasónica</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">Eliminación de sarro, placa bacteriana y pulido con aeropulidor para una frescura duradera y encías sanas.</p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Desde</span>
+                            <span class="text-xl font-bold text-slate-900">$650 MXN</span>
+                        </div>
+                        <button onclick="openAIChat('Quiero agendar una Limpieza Dental')" class="text-sapphire-600 hover:text-sapphire-800 font-semibold text-sm flex items-center gap-1">
+                            Agendar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 2 (Destacado) -->
+                <div class="bg-slate-900 text-white rounded-3xl p-7 shadow-xl hover:-translate-y-1.5 transition-all duration-300 reveal flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute top-4 right-4 bg-gold-400 text-slate-900 text-[10px] font-bold uppercase px-3 py-1 rounded-full tracking-wider">
+                        -15% Promoción
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-white/10 text-gold-400 flex items-center justify-center mb-5">
+                            <i data-lucide="sun" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Blanqueamiento LED</h3>
+                        <p class="text-slate-300 text-sm mt-2 leading-relaxed">Aclara hasta 4 tonos en una sola sesión de 60 minutos. Fórmula desensibilizante para proteger tu esmalte.</p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 line-through block">$3,200 MXN</span>
+                            <span class="text-xl font-bold text-gold-400">$2,720 MXN</span>
+                        </div>
+                        <button onclick="openAIChat('Me interesa el Blanqueamiento LED con descuento')" class="bg-white text-slate-900 hover:bg-gold-400 px-4 py-2 rounded-full font-semibold text-xs transition flex items-center gap-1">
+                            Lo quiero <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 reveal flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sapphire-50 text-sapphire-600 flex items-center justify-center mb-5 group-hover:bg-sapphire-600 group-hover:text-white transition">
+                            <i data-lucide="smile" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Ortodoncia y Brackets</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">Brackets metálicos, estéticos de zafiro o alineadores invisibles para lograr una mordida perfecta.</p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Mensualidad desde</span>
+                            <span class="text-xl font-bold text-slate-900">$600 MXN</span>
+                        </div>
+                        <button onclick="openAIChat('Quiero información sobre Ortodoncia y Brackets')" class="text-sapphire-600 hover:text-sapphire-800 font-semibold text-sm flex items-center gap-1">
+                            Agendar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 4 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 reveal flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sapphire-50 text-sapphire-600 flex items-center justify-center mb-5 group-hover:bg-sapphire-600 group-hover:text-white transition">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Diseño de Sonrisa</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">Carillas de porcelana o resina de alta estética diseñadas digitalmente según la armonía de tu rostro.</p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Valoración</span>
+                            <span class="text-xl font-bold text-emerald-600">GRATIS</span>
+                        </div>
+                        <button onclick="openAIChat('Quiero una valoración para Diseño de Sonrisa')" class="text-sapphire-600 hover:text-sapphire-800 font-semibold text-sm flex items-center gap-1">
+                            Agendar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 5 -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 reveal flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sapphire-50 text-sapphire-600 flex items-center justify-center mb-5 group-hover:bg-sapphire-600 group-hover:text-white transition">
+                            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">Resinas Estéticas</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">Restauraciones del color exacto de tu diente para eliminar caries o reparar pequeñas fracturas sin metal.</p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Por pieza desde</span>
+                            <span class="text-xl font-bold text-slate-900">$800 MXN</span>
+                        </div>
+                        <button onclick="openAIChat('Necesito agendar para una Resina Dental')" class="text-sapphire-600 hover:text-sapphire-800 font-semibold text-sm flex items-center gap-1">
+                            Agendar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Servicio 6: Urgencias -->
+                <div class="bg-gradient-to-br from-sapphire-600 to-cyan-600 text-white rounded-3xl p-7 shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 reveal flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-5">
+                            <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">¿Dolor o Urgencia Dental?</h3>
+                        <p class="text-sapphire-50 text-sm mt-2 leading-relaxed">Atención prioritaria el mismo día para dolor de muela, fracturas o infecciones. Escríbele a nuestra IA ahora.</p>
+                    </div>
+                    <div class="mt-6">
+                        <button onclick="openAIChat('Me duele una muela, necesito atención')" class="w-full bg-white text-sapphire-700 hover:bg-sapphire-50 py-3 rounded-xl font-bold text-sm transition shadow-sm">
+                            Consultar con Asistente IA
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de Trabajos (Resultados / Publicidad) -->
+    <section id="galeria" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal">
+                <div>
+                    <span class="text-sapphire-600 font-semibold text-xs uppercase tracking-[0.2em]">Casos de Éxito</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Resultados que Hablan por Sí Solos</h2>
+                </div>
+                <p class="text-slate-500 text-sm max-w-md">Cada sonrisa es única. Conoce algunos de los tratamientos estéticos y funcionales realizados en nuestra clínica.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Foto 1 -->
+                <div class="group relative rounded-3xl overflow-hidden shadow-md aspect-[4/3] reveal">
+                    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80" 
+                         alt="Blanqueamiento LED" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-gold-400 text-xs font-bold uppercase tracking-wider">Blanqueamiento LED</span>
+                        <h4 class="text-white font-bold text-lg">Aclaramiento de 4 tonos</h4>
+                        <p class="text-slate-200 text-xs mt-1">Resultado natural en una sola sesión de 60 min.</p>
+                    </div>
+                </div>
+
+                <!-- Foto 2 -->
+                <div class="group relative rounded-3xl overflow-hidden shadow-md aspect-[4/3] reveal">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80" 
+                         alt="Revisión y Diseño" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-cyan-300 text-xs font-bold uppercase tracking-wider">Tecnología Digital</span>
+                        <h4 class="text-white font-bold text-lg">Escaneo Intraoral 3D</h4>
+                        <p class="text-slate-200 text-xs mt-1">Precisión milimétrica sin moldes incómodos.</p>
+                    </div>
+                </div>
+
+                <!-- Foto 3 -->
+                <div class="group relative rounded-3xl overflow-hidden shadow-md aspect-[4/3] reveal">
+                    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80" 
+                         alt="Diseño de Sonrisa" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent flex flex-col justify-end p-6">
+                        <span class="text-gold-400 text-xs font-bold uppercase tracking-wider">Diseño de Sonrisa</span>
+                        <h4 class="text-white font-bold text-lg">Carillas Ultrafinas</h4>
+                        <p class="text-slate-200 text-xs mt-1">Armonía estética respetando tu diente natural.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Protagonista: Asistente Inteligente de Citas con IA -->
+    <section id="asistente-ia" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Fondos decorativos -->
+        <div class="absolute top-1/2 left-0 w-96 h-96 bg-sapphire-600/20 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Info lateral -->
+                <div class="lg:col-span-5 space-y-6 reveal">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-cyan-300 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Asistente Virtual Activo 24/7
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">
+                        Agenda tu cita en segundos con nuestra <span class="text-gold-400 italic">Inteligencia Artificial</span>.
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Sin esperas telefónicas. Nuestro asistente te recomienda el tratamiento ideal según tus síntomas, resuelve tus dudas sobre precios o dolor y confirma tu horario al instante con ticket digital para WhatsApp.
+                    </p>
+                    
+                    <div class="space-y-3 pt-2 text-sm text-slate-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-cyan-300"><i data-lucide="zap" class="w-4 h-4"></i></div>
+                            <span>Respuestas instantáneas sobre tratamientos y precios.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-cyan-300"><i data-lucide="calendar" class="w-4 h-4"></i></div>
+                            <span>Disponibilidad de horarios en tiempo real.</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-cyan-300"><i data-lucide="message-circle" class="w-4 h-4"></i></div>
+                            <span>Comprobante digital listo para enviar por WhatsApp.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interfaz de Chat Integrada (Desktop & Mobile) -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden text-slate-800 border border-slate-200 flex flex-col h-[560px]">
+                        <!-- Header Chat -->
+                        <div class="bg-gradient-to-r from-slate-900 to-sapphire-900 text-white px-6 py-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-cyan-300">
+                                    <i data-lucide="bot" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-sm leading-none">Asistente Dental IA</h3>
+                                    <span class="text-[11px] text-emerald-400 flex items-center gap-1 mt-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> En línea ahora
+                                    </span>
+                                </div>
+                            </div>
+                            <button onclick="resetChat()" title="Reiniciar conversación" class="text-slate-300 hover:text-white p-2 rounded-lg hover:bg-white/10 transition">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Cuerpo de Mensajes -->
+                        <div id="inline-chat-messages" class="flex-1 p-5 overflow-y-auto chat-scroll space-y-4 bg-slate-50">
+                            <!-- Los mensajes se inyectan con JS -->
+                        </div>
+
+                        <!-- Input Chat -->
+                        <div class="p-4 bg-white border-t border-slate-100">
+                            <form onsubmit="handleChatSubmit(event, 'inline')" class="flex gap-2">
+                                <input id="inline-chat-input" type="text" placeholder="Escribe tu duda o síntoma (ej. quiero dientes más blancos)..." 
+                                       class="flex-1 bg-slate-100 border border-transparent focus:border-sapphire-500 focus:bg-white rounded-full px-5 py-3 text-sm outline-none transition">
+                                <button type="submit" class="bg-sapphire-600 hover:bg-sapphire-700 text-white w-12 h-12 rounded-full flex items-center justify-center shrink-0 transition shadow-sm">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section id="testimonios" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-14 reveal">
+                <span class="text-sapphire-600 font-semibold text-xs uppercase tracking-[0.2em]">Opiniones</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Lo que dicen nuestros pacientes</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-100 reveal">
+                    <div class="flex text-gold-400 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm italic">"Siempre le tenía miedo al dentista, pero la doctora fue súper amable y el blanqueamiento no me dolió nada. Además agendé rapidísimo por el asistente IA."</p>
+                    <p class="font-bold text-slate-900 text-sm mt-5">— Mariana Gómez</p>
+                </div>
+
+                <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-100 reveal">
+                    <div class="flex text-gold-400 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm italic">"Excelente clínica, súper limpia y moderna. Me hice unas resinas estéticas y ni se notan. Muy puntuales con el horario que confirmé."</p>
+                    <p class="font-bold text-slate-900 text-sm mt-5">— Carlos Mendoza</p>
+                </div>
+
+                <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-100 reveal">
+                    <div class="flex text-gold-400 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm italic">"Mi diseño de sonrisa superó mis expectativas. Me encantó que el chat me dio precios aproximados antes de ir y no hubo sorpresas."</p>
+                    <p class="font-bold text-slate-900 text-sm mt-5">— Sofía Navarro</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer, Ubicación y Horarios -->
+    <footer id="contacto" class="bg-slate-900 text-slate-300 pt-16 pb-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
+                <!-- Marca -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-sapphire-600 flex items-center justify-center text-white">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-serif text-xl font-bold text-white">Lumina Dental Studio</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">Odontología estética, rehabilitación y tecnología digital para cuidar tu sonrisa con la mayor calidez.</p>
+                </div>
+
+                <!-- Ubicación -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-sapphire-500"></i> Ubicación y Contacto</h4>
+                    <p class="text-sm text-slate-400">Av. Insurgentes #1240, Col. Centro<br>Consultorio 302, Tercer Piso.</p>
+                    <p class="text-sm text-white font-medium mt-3">Tel / WhatsApp: +52 311 123 4567</p>
+                </div>
+
+                <!-- Horarios -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-sapphire-500"></i> Horarios de Atención</h4>
+                    <ul class="text-sm text-slate-400 space-y-1.5">
+                        <li class="flex justify-between"><span>Lunes a Viernes:</span> <span class="text-white">9:00 AM - 7:00 PM</span></li>
+                        <li class="flex justify-between"><span>Sábados:</span> <span class="text-white">9:00 AM - 2:00 PM</span></li>
+                        <li class="flex justify-between"><span>Domingos:</span> <span class="text-slate-500">Cerrado (Asistente IA 24/7)</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 text-center text-xs text-slate-500">
+                © 2026 Lumina Dental Studio. Página de demostración diseñada con tecnología web moderna.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante Pulse para Abrir el Modal de Chat -->
+    <button onclick="toggleModalChat()" class="pulse-btn fixed bottom-6 right-6 z-50 bg-sapphire-600 hover:bg-sapphire-700 text-white w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-105" title="Abrir Asistente Dental IA">
+        <i data-lucide="bot" class="w-7 h-7"></i>
+    </button>
+
+    <!-- Modal Flotante del Asistente IA -->
+    <div id="ai-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-md h-[88vh] sm:h-[620px] sm:rounded-3xl rounded-t-3xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4">
+            <!-- Header Modal -->
+            <div class="bg-gradient-to-r from-slate-900 to-sapphire-900 text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-cyan-300">
+                        <i data-lucide="bot" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm leading-none">Asistente Dental IA</h3>
+                        <span class="text-[11px] text-emerald-400">Listo para agendar</span>
+                    </div>
+                </div>
+                <button onclick="toggleModalChat()" class="text-slate-300 hover:text-white p-1.5 rounded-full hover:bg-white/10 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Mensajes Modal -->
+            <div id="modal-chat-messages" class="flex-1 p-4 overflow-y-auto chat-scroll space-y-4 bg-slate-50">
+                <!-- Sincronizado con JS -->
+            </div>
+
+            <!-- Input Modal -->
+            <div class="p-3.5 bg-white border-t border-slate-100">
+                <form onsubmit="handleChatSubmit(event, 'modal')" class="flex gap-2">
+                    <input id="modal-chat-input" type="text" placeholder="Escribe tu mensaje..." 
+                           class="flex-1 bg-slate-100 border border-transparent focus:border-sapphire-500 focus:bg-white rounded-full px-4 py-2.5 text-sm outline-none transition">
+                    <button type="submit" class="bg-sapphire-600 hover:bg-sapphire-700 text-white w-11 h-11 rounded-full flex items-center justify-center shrink-0 transition">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
     </div>
-    <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:bold;margin-bottom:8px;">
-      <span>TOTAL:</span>
-      <span>${m(s.total)}</span>
-    </div>
-    <div style="text-align:center;font-size:11px;margin-top:8px;">
-      ¡Gracias por tu preferencia!<br>@momentossnacks2025
-    </div>
-  `;
-  setTimeout(() => window.print(), 100);
-}
 
-function dl(name, txt, type) {
-  try {
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([txt], { type }));
-    a.download = name;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  } catch (e) { toast('No se pudo descargar'); }
-}
+    <!-- JavaScript Puro: Animaciones + Lógica del Asistente Dental IA -->
+    <script>
+        // Inicializar iconos
+        lucide.createIcons();
 
-function pdfTicket(id) {
-  const s = S.sales.find(x => String(x.id) === String(id)); if (!s) return;
-  const L = x => String(x == null ? '' : x).replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/[–—]/g, '-').replace(/[^\x20-\x7e\xa1-\xff]/g, '?');
-  const W = 226, M = 14, R = W - M, it = []; let y = 26;
-  const wr = (t, n) => { const o = []; let c = ''; String(t).split(' ').forEach(w => { if ((c + ' ' + w).trim().length > n && c) { o.push(c); c = w; } else c = (c + ' ' + w).trim(); }); if (c) o.push(c); return o; };
-  const pw = t => [...t].reduce((a, c) => a + (/[\d$]/.test(c) ? .556 : .278), 0);
-  const T = (t, sz = 9, b = 0, al = 'l', adv) => { it.push({ t: L(t), y, sz, b, al }); y += adv || sz + 4; };
-  const HR = () => { it.push({ hr: 1, y: y - 3 }); y += 9; };
-  T('MOMENTOS SNACKS', 13, 1, 'c', 16); T('Tepic, Nayarit · Tel. 311 246 2101', 7.5, 0, 'c', 10); HR();
-  T('Venta ID #' + s.id, 10, 1); T(s.date + '  ' + s.time + '  ·  ' + s.pay, 8.5, 0, 'l', 12); HR();
-  (s.items || []).forEach(l => {
-    wr(l.q + 'x ' + l.n, 30).forEach((t, i) => { it.push({ t: L(t), y, sz: 9, b: 0, al: 'l' }); if (i == 0) it.push({ t: m(l.p * l.q), y, sz: 9, b: 0, al: 'r' }); y += 12; });
-    const sb = [l.v, l.fl, l.note ? '"' + l.note + '"' : ''].filter(Boolean).join(' - ');
-    if (sb) wr(sb, 40).forEach(t => T('   ' + t, 7.5, 0, 'l', 10));
-    if (l.q > 1) T('   ' + l.q + ' x ' + m(l.p), 7.5, 0, 'l', 10); y += 2;
-  });
-  HR(); it.push({ t: 'TOTAL', y, sz: 11, b: 1, al: 'l' }); it.push({ t: m(s.total), y, sz: 11, b: 1, al: 'r' }); y += 18;
-  T('Pago: ' + s.pay, 8.5, 0, 'l', 16); T('¡Gracias por tu preferencia!', 9, 1, 'c', 12);
-  const H = y + 10; let c = '';
-  it.forEach(o => {
-    const Y = (H - o.y).toFixed(1);
-    if (o.hr) { c += `[2 2] 0 d 0.5 w ${M} ${Y} m ${R} ${Y} l S\n`; return; }
-    const wd = o.al == 'r' ? pw(o.t) * o.sz : o.t.length * o.sz * (o.b ? .56 : .5), x = o.al == 'c' ? (W - wd) / 2 : o.al == 'r' ? R - wd : M;
-    c += `BT /F${o.b ? 2 : 1} ${o.sz} Tf ${x.toFixed(1)} ${Y} Td (${o.t.replace(/[\\()]/g, '\\$&')}) Tj ET\n`;
-  });
-  const ob = []; ob[1] = '<</Type/Catalog/Pages 2 0 R>>'; ob[2] = '<</Type/Pages/Kids[3 0 R]/Count 1>>';
-  ob[3] = `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H.toFixed(1)}]/Resources<</Font<</F1 4 0 R/F2 5 0 R>>>>/Contents 6 0 R>>`;
-  ob[4] = '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>';
-  ob[5] = '<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>';
-  ob[6] = `<</Length ${c.length}>>\nstream\n${c}endstream`;
-  let pdf = '%PDF-1.4\n'; const off = []; for (let i = 1; i <= 6; i++) { off[i] = pdf.length; pdf += `${i} 0 obj\n${ob[i]}\nendobj\n`; }
-  const xr = pdf.length; pdf += 'xref\n0 7\n0000000000 65535 f \n' + off.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<</Size 7/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`;
-  const u = new Uint8Array(pdf.length); for (let i = 0; i < pdf.length; i++) u[i] = pdf.charCodeAt(i) & 255;
-  dl('venta-' + s.id + '.pdf', u, 'application/pdf');
-}
+        // Observador para animaciones al hacer scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
 
-function vHist() {
-  return `
-    <div class="space-y-4 sm:space-y-5">
-      <div class="bg-white dark:bg-cafe-900 p-4 sm:p-5 rounded-2xl border border-cafe-200 dark:border-cafe-800 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold">📥 Exportar Base de Datos (Google Sheets / Excel)</h2>
-            <p class="text-xs text-stone-500">Descarga un archivo Excel con 3 pestañas: Ventas, Inventario y Productos.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="exportarExcelCompleto()" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow">
-              📥 Descargar Excel Completo (.xls)
-            </button>
-            <button onclick="openScriptModal()" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-cafe-100 dark:bg-cafe-800 text-cafe-900 dark:text-gold-400 font-bold text-xs border border-cafe-300 dark:border-cafe-700">
-              ⚙️ Ver Código Google Sheets
-            </button>
-          </div>
-        </div>
-      </div>
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-      <div class="bg-white dark:bg-cafe-900 p-4 sm:p-5 rounded-2xl border border-cafe-200 dark:border-cafe-800 shadow-sm">
-        <h2 class="text-base sm:text-lg font-extrabold mb-3">🧾 Historial completo de ventas (Imprimir y Modificar)</h2>
-        <div class="flex flex-wrap gap-2 mb-4">
-          <input type="date" value="${hf}" onchange="hf=this.value;drawHist()" class="px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm">
-          <input value="${esc(hq)}" oninput="hq=this.value;drawHist()" placeholder="🔍 Buscar por producto o ID..." class="flex-1 min-w-[160px] px-3 py-2 rounded-xl border border-cafe-200 dark:border-cafe-700 bg-cafe-50 dark:bg-cafe-800 text-xs sm:text-sm">
-          <button onclick="hf='';hq='';render()" class="px-3.5 sm:px-4 py-2 rounded-xl bg-cafe-100 dark:bg-cafe-800 text-xs font-bold">Limpiar filtros</button>
-        </div>
-        <div id="hlist"></div>
-      </div>
-    </div>`;
-}
+        // ==========================================
+        // LÓGICA DEL ASISTENTE DENTAL IA
+        // ==========================================
+        const state = {
+            step: 'idle', // idle, date, time, name, phone, done
+            service: '',
+            date: '',
+            time: '',
+            name: '',
+            phone: ''
+        };
 
-function drawHist() {
-  const el = $('hlist'); if (!el) return;
-  let a = S.sales.slice().reverse();
-  if (hf) a = a.filter(s => s.date == hf);
-  const q = hq.trim().toLowerCase();
-  if (q) a = a.filter(s => String(s.id).includes(q) || (s.items || []).some(l => l.n.toLowerCase().includes(q)));
-  el.innerHTML = `<p class="text-xs font-bold text-stone-500 mb-3">Mostrando ${a.length} venta${a.length == 1 ? '' : 's'} · Total acumulado: ${m(sumS(a))}</p>` +
-    (a.length ? a.slice(0, 150).map(tkFull).join('') : '<p class="text-xs sm:text-sm text-stone-500">No hay ventas registradas con esos filtros.</p>');
-}
+        const servicesList = [
+            "Limpieza Dental ($650)",
+            "Blanqueamiento LED ($2,720 Promo)",
+            "Ortodoncia / Brackets",
+            "Diseño de Sonrisa (Valoración Gratis)",
+            "Resina Estética ($800)"
+        ];
 
-/* ============================================================================
-   MODALES DE AYUDA Y GOOGLE APPS SCRIPT
-   ============================================================================ */
-function openHelpModal() {
-  $('ovbox').innerHTML = `
-    <div onclick="if(event.target===this)closeOpt()" class="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-      <div class="bg-white dark:bg-cafe-900 w-full max-w-lg rounded-3xl p-5 sm:p-6 shadow-2xl border border-cafe-200 dark:border-cafe-700 animate-pop">
-        <div class="flex justify-between items-center mb-4">
-          <h2 class="text-lg sm:text-xl font-extrabold text-cafe-900 dark:text-gold-400">👋 Guía Rápida para Meseros y Chef</h2>
-          <button onclick="closeOpt()" class="w-8 h-8 rounded-full bg-cafe-100 dark:bg-cafe-800 font-bold">✕</button>
-        </div>
-        <div class="space-y-3 text-xs sm:text-sm text-stone-700 dark:text-stone-300">
-          <div class="p-3 rounded-xl bg-cafe-50 dark:bg-cafe-800">
-            <b class="text-cafe-900 dark:text-white">1. Arma el pedido:</b> Toca la foto del producto que pide el cliente y elige el método de pago.
-          </div>
-          <div class="p-3 rounded-xl bg-cafe-50 dark:bg-cafe-800">
-            <b class="text-cafe-900 dark:text-white">2. Envía al Chef y registra automático:</b> Presiona <b>👨‍🍳 Enviar al Chef y Registrar Venta</b>. La fecha y hora oficial de Tepic, Nayarit se registran automáticamente en la base de datos.
-          </div>
-          <div class="p-3 rounded-xl bg-cafe-50 dark:bg-cafe-800">
-            <b class="text-cafe-900 dark:text-white">3. Aviso de orden lista:</b> Cuando el chef marque una orden lista, recibirás un aviso con sonido y el botón <b>🔔 Listas</b> para entregarla.
-          </div>
-        </div>
-        <button onclick="closeOpt()" class="mt-5 w-full py-3 rounded-xl bg-cafe-600 text-white font-bold text-sm">¡Entendido!</button>
-      </div>
-    </div>`;
-}
+        const timeSlots = [
+            { label: "09:30 AM", busy: true },
+            { label: "11:00 AM", busy: false },
+            { label: "12:30 PM", busy: true },
+            { label: "04:00 PM", busy: false },
+            { label: "05:30 PM", busy: false }
+        ];
 
-function openScriptModal() {
-  const scriptCode = `function doGet(e) {
-  return respond(getAllData());
-}
-
-function doPost(e) {
-  var lock = LockService.getScriptLock();
-  lock.tryLock(10000);
-  try {
-    var req = JSON.parse(e.postData.contents);
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-
-    if (req.action === 'addSale') {
-      var shV = ensureSheet(ss, 'Ventas', ['ID_Venta', 'Fecha', 'Hora', 'Metodo_Pago', 'Total', 'Productos_Vendidos']);
-      var s = req.sale;
-      var resumenProductos = formatItemsText(s.items);
-      shV.appendRow([String(s.id), String(s.date), String(s.time), String(s.pay), Number(s.total) || 0, resumenProductos]);
-    } 
-    else if (req.action === 'editSale') {
-      var shV = ensureSheet(ss, 'Ventas', ['ID_Venta', 'Fecha', 'Hora', 'Metodo_Pago', 'Total', 'Productos_Vendidos']);
-      var sEdit = req.sale;
-      var resumenEdit = formatItemsText(sEdit.items);
-      var dataE = shV.getDataRange().getValues();
-      for (var i = dataE.length - 1; i >= 1; i--) {
-        if (String(dataE[i][0]) === String(sEdit.id)) {
-          shV.getRange(i + 1, 1, 1, 6).setValues([[
-            String(sEdit.id),
-            String(sEdit.date),
-            String(sEdit.time),
-            String(sEdit.pay),
-            Number(sEdit.total) || 0,
-            resumenEdit
-          ]]);
-          break;
+        function appendHTMLToBoth(html) {
+            const inlineBox = document.getElementById('inline-chat-messages');
+            const modalBox = document.getElementById('modal-chat-messages');
+            
+            [inlineBox, modalBox].forEach(box => {
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = html;
+                box.appendChild(wrapper.firstElementChild);
+                box.scrollTop = box.scrollHeight;
+            });
+            lucide.createIcons();
         }
-      }
-    }
-    else if (req.action === 'delSale') {
-      var shV = ss.getSheetByName('Ventas');
-      if (shV) {
-        var dataV = shV.getDataRange().getValues();
-        for (var i = dataV.length - 1; i >= 1; i--) {
-          if (String(dataV[i][0]) === String(req.id)) { shV.deleteRow(i + 1); break; }
+
+        function addBotMessage(text, optionsHTML = '') {
+            const html = `
+                <div class="flex gap-2.5 items-start max-w-[90%]">
+                    <div class="w-8 h-8 rounded-full bg-sapphire-600 text-white flex items-center justify-center shrink-0 mt-0.5 text-xs">
+                        <i data-lucide="bot" class="w-4 h-4"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200/80 text-slate-700 px-4 py-3 rounded-2xl rounded-tl-sm shadow-sm text-sm leading-relaxed">
+                        <div>${text}</div>
+                        ${optionsHTML ? `<div class="mt-3 flex flex-wrap gap-2">${optionsHTML}</div>` : ''}
+                    </div>
+                </div>
+            `;
+            appendHTMLToBoth(html);
         }
-      }
-    }
-    else if (req.action === 'addChefOrder') {
-      var shC = ensureSheet(ss, 'Comandas', ['ID_Orden', 'Numero', 'Fecha', 'Hora', 'Estado', 'Nota_Extra', 'Productos_JSON']);
-      var o = req.order;
-      shC.appendRow([String(o.id), Number(o.no) || 1, String(o.date), String(o.time), String(o.status || 'pendiente'), String(o.extraNote || ''), JSON.stringify(o.items || [])]);
-    }
-    else if (req.action === 'updateChefOrder') {
-      var shC = ss.getSheetByName('Comandas');
-      if (shC) {
-        var dataC = shC.getDataRange().getValues();
-        for (var i = dataC.length - 1; i >= 1; i--) {
-          if (String(dataC[i][0]) === String(req.id)) { shC.getRange(i + 1, 5).setValue(req.status); break; }
+
+        function addUserMessage(text) {
+            const html = `
+                <div class="flex justify-end">
+                    <div class="bg-slate-900 text-white px-4 py-2.5 rounded-2xl rounded-tr-sm shadow-sm text-sm max-w-[85%]">
+                        ${text}
+                    </div>
+                </div>
+            `;
+            appendHTMLToBoth(html);
         }
-      }
-    }
-    else if (req.action === 'delChefOrder') {
-      var shC = ss.getSheetByName('Comandas');
-      if (shC) {
-        var dataC = shC.getDataRange().getValues();
-        for (var i = dataC.length - 1; i >= 1; i--) {
-          if (String(dataC[i][0]) === String(req.id)) { shC.deleteRow(i + 1); break; }
+
+        function initChat() {
+            document.getElementById('inline-chat-messages').innerHTML = '';
+            document.getElementById('modal-chat-messages').innerHTML = '';
+            state.step = 'idle';
+            
+            const quickBtns = `
+                <button onclick="processUserMessage('Quiero agendar una cita')" class="bg-sapphire-50 hover:bg-sapphire-100 text-sapphire-700 border border-sapphire-200 px-3 py-1.5 rounded-full text-xs font-semibold transition">Agendar cita</button>
+                <button onclick="processUserMessage('¿Cuáles son sus precios?')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-full text-xs font-medium transition">Ver precios</button>
+                <button onclick="processUserMessage('Quiero dientes más blancos')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-full text-xs font-medium transition">Blanqueamiento</button>
+                <button onclick="processUserMessage('Me duele una muela')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-full text-xs font-medium transition">Me duele una muela</button>
+            `;
+            addBotMessage("¡Hola! Soy el <strong>Asistente Dental IA</strong> de Lumina. Puedo resolver tus dudas sobre precios, horarios o si algún tratamiento duele, y agendar tu cita en menos de un minuto. ¿En qué te ayudo hoy?", quickBtns);
         }
-      }
-    }
-    else if (req.action === 'syncInv') {
-      var shI = ensureSheet(ss, 'Inventario', ['Insumo', 'Existencia', 'Unidad', 'Minimo']);
-      shI.clearContents();
-      var rowsI = [['Insumo', 'Existencia', 'Unidad', 'Minimo']];
-      req.inv.forEach(function(item) { rowsI.push([item.n, item.q, item.u, item.min]); });
-      shI.getRange(1, 1, rowsI.length, 4).setValues(rowsI);
-    } 
-    else if (req.action === 'syncProducts') {
-      var shP = ensureSheet(ss, 'Productos', ['ID', 'Seccion', 'Subgrupo', 'Categoria', 'Nombre', 'Descripcion', 'Etiqueta', 'Sabor', 'Variantes_JSON']);
-      shP.clearContents();
-      var rowsP = [['ID', 'Seccion', 'Subgrupo', 'Categoria', 'Nombre', 'Descripcion', 'Etiqueta', 'Sabor', 'Variantes_JSON']];
-      req.products.forEach(function(p) {
-        rowsP.push([p.id, p.sec, p.sub || '', p.cat, p.n, p.d || '', p.tag || '', p.fl || '', JSON.stringify(p.v)]);
-      });
-      shP.getRange(1, 1, rowsP.length, 9).setValues(rowsP);
-    }
 
-    return respond(getAllData());
-  } catch (err) {
-    return respond({ error: err.toString() });
-  } finally {
-    lock.releaseLock();
-  }
-}
+        function resetChat() {
+            initChat();
+        }
 
-function formatItemsText(items) {
-  return (items || []).map(function(l) {
-    var extra = [l.v, l.fl, l.note].filter(Boolean).join(' - ');
-    return l.q + 'x ' + l.n + (extra ? ' (' + extra + ')' : '') + ' [$' + (l.p * l.q) + ']';
-  }).join(' | ');
-}
+        function openAIChat(initialMessage = null) {
+            const modal = document.getElementById('ai-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (initialMessage) {
+                processUserMessage(initialMessage);
+            }
+        }
 
-function parseItemsText(txt, products) {
-  if (!txt) return [];
-  var str = String(txt).trim();
-  if (str.charAt(0) === '[') {
-    try { return JSON.parse(str); } catch (e) {}
-  }
-  return str.split(' | ').map(function(part) {
-    var m = part.match(/^(\\d+)x\\s+(.+?)(?:\\s+\\((.+?)\\))?\\s+\\[\\$(\\d+(?:\\.\\d+)?)\\]$/);
-    if (!m) return { n: part, sec: 'snacks', sub: '', cat: '', v: '', fl: '', note: '', q: 1, p: 0 };
-    var q = Number(m[1]) || 1;
-    var name = m[2].trim();
-    var extra = m[3] || '';
-    var lineTotal = Number(m[4]) || 0;
-    var prod = products.filter(function(p) { return p.n === name; })[0];
-    return {
-      n: name,
-      sec: prod ? prod.sec : 'snacks',
-      sub: prod ? (prod.sub || '') : '',
-      cat: prod ? prod.cat : '',
-      v: extra,
-      fl: '',
-      note: '',
-      q: q,
-      p: q > 0 ? +(lineTotal / q).toFixed(2) : lineTotal
-    };
-  });
-}
+        function toggleModalChat() {
+            const modal = document.getElementById('ai-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
 
-function ensureSheet(ss, name, headers) {
-  var sh = ss.getSheetByName(name);
-  if (!sh) { sh = ss.insertSheet(name); sh.appendRow(headers); }
-  return sh;
-}
+        function handleChatSubmit(e, source) {
+            e.preventDefault();
+            const input = document.getElementById(source === 'inline' ? 'inline-chat-input' : 'modal-chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            processUserMessage(text);
+        }
 
-function getAllData() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var products = [], inv = [], sales = [], chefOrders = [];
+        function askForServices() {
+            const btns = servicesList.map(s => 
+                `<button onclick="selectService('${s}')" class="bg-sapphire-50 hover:bg-sapphire-600 hover:text-white text-sapphire-700 border border-sapphire-200 px-3 py-1.5 rounded-xl text-xs font-semibold transition">${s}</button>`
+            ).join('');
+            addBotMessage("Por supuesto, ¿para qué tratamiento te gustaría agendar?", btns);
+        }
 
-  var shP = ss.getSheetByName('Productos');
-  if (shP) {
-    var pRows = shP.getDataRange().getValues();
-    for (var i = 1; i < pRows.length; i++) {
-      if (!pRows[i][0]) continue;
-      products.push({
-        id: String(pRows[i][0]), sec: String(pRows[i][1]), sub: String(pRows[i][2]),
-        cat: String(pRows[i][3]), n: String(pRows[i][4]), d: String(pRows[i][5]),
-        tag: String(pRows[i][6]), fl: pRows[i][7] ? String(pRows[i][7]) : null,
-        v: JSON.parse(pRows[i][8] || '[]')
-      });
-    }
-  }
+        function selectService(service) {
+            addUserMessage(service);
+            state.service = service;
+            state.step = 'date';
+            
+            const daysBtns = `
+                <button onclick="selectDate('Mañana')" class="bg-slate-100 hover:bg-sapphire-600 hover:text-white text-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold transition">Mañana</button>
+                <button onclick="selectDate('Este Viernes')" class="bg-slate-100 hover:bg-sapphire-600 hover:text-white text-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold transition">Este Viernes</button>
+                <button onclick="selectDate('Este Sábado')" class="bg-slate-100 hover:bg-sapphire-600 hover:text-white text-slate-800 px-3 py-1.5 rounded-xl text-xs font-semibold transition">Este Sábado</button>
+            `;
+            setTimeout(() => {
+                addBotMessage(`Excelente elección: <strong>${service}</strong>. ¿Qué día te queda mejor? (También puedes escribir una fecha).`, daysBtns);
+            }, 400);
+        }
 
-  var shI = ss.getSheetByName('Inventario');
-  if (shI) {
-    var iRows = shI.getDataRange().getValues();
-    for (var j = 1; j < iRows.length; j++) {
-      if (!iRows[j][0]) continue;
-      inv.push({ n: String(iRows[j][0]), q: Number(iRows[j][1]) || 0, u: String(iRows[j][2]), min: Number(iRows[j][3]) || 0 });
-    }
-  }
+        function selectDate(date) {
+            addUserMessage(date);
+            state.date = date;
+            state.step = 'time';
 
-  var shV = ss.getSheetByName('Ventas');
-  if (shV) {
-    var vRows = shV.getDataRange().getValues();
-    for (var k = 1; k < vRows.length; k++) {
-      if (!vRows[k][0]) continue;
-      var f = vRows[k][1];
-      if (f instanceof Date) f = Utilities.formatDate(f, 'America/Mazatlan', 'yyyy-MM-dd');
-      var h = vRows[k][2];
-      if (h instanceof Date) h = Utilities.formatDate(h, 'America/Mazatlan', 'HH:mm');
-      var items = parseItemsText(vRows[k][5], products);
-      sales.push({
-        id: String(vRows[k][0]),
-        date: String(f || ''),
-        time: String(h || ''),
-        pay: String(vRows[k][3] || 'Efectivo'),
-        total: Number(vRows[k][4]) || 0,
-        items: items
-      });
-    }
-  }
+            const timeBtns = timeSlots.map(slot => {
+                if (slot.busy) {
+                    return `<span class="bg-slate-100 text-slate-400 line-through px-3 py-1.5 rounded-xl text-xs cursor-not-allowed" title="Horario ocupado">${slot.label} (Ocupado)</span>`;
+                }
+                return `<button onclick="selectTime('${slot.label}')" class="bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-semibold transition">${slot.label}</button>`;
+            }).join('');
 
-  var shC = ss.getSheetByName('Comandas');
-  if (shC) {
-    var cRows = shC.getDataRange().getValues();
-    for (var m = 1; m < cRows.length; m++) {
-      if (!cRows[m][0]) continue;
-      var fc = cRows[m][2];
-      if (fc instanceof Date) fc = Utilities.formatDate(fc, 'America/Mazatlan', 'yyyy-MM-dd');
-      var hc = cRows[m][3];
-      if (hc instanceof Date) hc = Utilities.formatDate(hc, 'America/Mazatlan', 'HH:mm');
-      chefOrders.push({
-        id: String(cRows[m][0]), no: Number(cRows[m][1]) || m,
-        date: String(fc), time: String(hc), status: String(cRows[m][4] || 'pendiente'),
-        extraNote: String(cRows[m][5] || ''), items: JSON.parse(cRows[m][6] || '[]')
-      });
-    }
-  }
+            setTimeout(() => {
+                addBotMessage(`Estos son los horarios disponibles para <strong>${date}</strong>:`, timeBtns);
+            }, 400);
+        }
 
-  return { products: products, inv: inv, sales: sales, chefOrders: chefOrders };
-}
+        function selectTime(time) {
+            addUserMessage(time);
+            state.time = time;
+            state.step = 'name';
+            setTimeout(() => {
+                addBotMessage(`Perfecto, apartaremos las <strong>${time}</strong>. ¿Cuál es tu <strong>nombre completo</strong>?`);
+            }, 400);
+        }
 
-function respond(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
-}`;
+        function processUserMessage(text) {
+            addUserMessage(text);
+            const lower = text.toLowerCase();
 
-  $('ovbox').innerHTML = `
-    <div onclick="if(event.target===this)closeOpt()" class="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-      <div class="bg-white dark:bg-cafe-900 w-full max-w-2xl rounded-3xl p-5 sm:p-6 shadow-2xl border border-cafe-200 dark:border-cafe-700 animate-pop">
-        <div class="flex justify-between items-center mb-3">
-          <h2 class="text-base sm:text-lg font-extrabold">⚙️ Código para Google Sheets (6 columnas limpias en Ventas)</h2>
-          <button onclick="closeOpt()" class="w-8 h-8 rounded-full bg-cafe-100 dark:bg-cafe-800 font-bold">✕</button>
-        </div>
-        <p class="text-xs text-stone-500 mb-3">Código sincronizado con tu hoja de cálculo (ID_Venta, Fecha, Hora, Metodo_Pago, Total, Productos_Vendidos).</p>
-        <textarea id="gsCode" readonly class="w-full h-64 p-3 rounded-xl bg-cafe-950 text-emerald-400 font-mono text-xs border border-cafe-700">${esc(scriptCode)}</textarea>
-        <div class="flex justify-end gap-2 mt-4">
-          <button onclick="copyGsCode()" class="px-5 py-2.5 rounded-xl bg-cafe-600 text-white font-bold text-xs sm:text-sm">📋 Copiar Código</button>
-          <button onclick="closeOpt()" class="px-4 py-2.5 rounded-xl bg-stone-200 dark:bg-cafe-800 font-bold text-xs sm:text-sm">Cerrar</button>
-        </div>
-      </div>
-    </div>`;
-}
+            // Flujo paso a paso de agendamiento
+            if (state.step === 'date') {
+                state.date = text;
+                state.step = 'time';
+                const timeBtns = timeSlots.map(slot => slot.busy 
+                    ? `<span class="bg-slate-100 text-slate-400 line-through px-3 py-1.5 rounded-xl text-xs">${slot.label}</span>`
+                    : `<button onclick="selectTime('${slot.label}')" class="bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-semibold transition">${slot.label}</button>`
+                ).join('');
+                setTimeout(() => addBotMessage(`Horarios disponibles para <strong>${text}</strong>:`, timeBtns), 450);
+                return;
+            }
 
-function copyGsCode() {
-  const el = $('gsCode');
-  el.select();
-  document.execCommand('copy');
-  toast('✅ Código copiado al portapapeles');
-}
+            if (state.step === 'name') {
+                state.name = text;
+                state.step = 'phone';
+                setTimeout(() => addBotMessage(`¡Mucho gusto, ${state.name}! Por último, compárteme tu número de <strong>WhatsApp o teléfono</strong> para enviarte tu confirmación.`), 450);
+                return;
+            }
 
-render();
-</script>
+            if (state.step === 'phone') {
+                state.phone = text;
+                state.step = 'done';
+                showConfirmationTicket();
+                return;
+            }
+
+            // Respuestas inteligentes de IA (Dudas frecuentes y recomendaciones)
+            setTimeout(() => {
+                if (lower.includes('blanco') || lower.includes('blanqueamiento') || lower.includes('amarillo')) {
+                    addBotMessage("¡Te recomiendo nuestro <strong>Blanqueamiento LED</strong>! Aclara hasta 4 tonos en una sola sesión sin dañar el esmalte y este mes tiene <strong>15% de descuento ($2,720 MXN)</strong>.");
+                    askForServices();
+                } else if (lower.includes('duele') && lower.includes('muela')) {
+                    addBotMessage("Lamento que tengas molestias. Te recomiendo una <strong>Valoración de Urgencia (GRATIS)</strong> hoy mismo para revisar si es una caries o inflamación y quitarte el dolor de inmediato.");
+                    askForServices();
+                } else if (lower.includes('duele') || lower.includes('dolor') || lower.includes('miedo')) {
+                    addBotMessage("¡Tranquilo! En Lumina trabajamos con anestesia tópica previa y técnicas modernas para que tus tratamientos sean <strong>100% cómodos y sin dolor</strong>.");
+                    askForServices();
+                } else if (lower.includes('precio') || lower.includes('costo') || lower.includes('cuanto')) {
+                    addBotMessage("Nuestros precios de ejemplo son:<br>• <strong>Limpieza Ultrasónica:</strong> $650<br>• <strong>Blanqueamiento LED:</strong> $2,720 (promo)<br>• <strong>Resinas Estéticas:</strong> desde $800<br>• <strong>Ortodoncia:</strong> mensualidades desde $600<br>• <strong>Valoración inicial:</strong> ¡GRATIS!");
+                } else if (lower.includes('ubicacion') || lower.includes('donde') || lower.includes('direccion')) {
+                    addBotMessage("Estamos en <strong>Av. Insurgentes #1240, Col. Centro, Consultorio 302</strong>. ¿Te gustaría agendar una visita?");
+                } else if (lower.includes('horario') || lower.includes('hora') || lower.includes('abierto')) {
+                    addBotMessage("Atendemos de <strong>Lunes a Viernes de 9:00 AM a 7:00 PM</strong> y <strong>Sábados de 9:00 AM a 2:00 PM</strong>.");
+                } else {
+                    askForServices();
+                }
+            }, 450);
+        }
+
+        function showConfirmationTicket() {
+            const waText = encodeURIComponent(`Hola, acabo de agendar una cita desde el Asistente IA de Lumina Dental:\n• Paciente: ${state.name}\n• Servicio: ${state.service}\n• Día: ${state.date}\n• Hora: ${state.time}\n• Tel: ${state.phone}`);
+            const waUrl = `https://wa.me/523111234567?text=${waText}`;
+
+            const ticketHTML = `
+                <div class="bg-slate-900 text-white rounded-2xl p-4 mt-2 shadow-lg border border-slate-700 w-full">
+                    <div class="flex items-center justify-between border-b border-slate-700 pb-2.5 mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Ticket de Cita</span>
+                        <span class="bg-emerald-500/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full">Confirmada</span>
+                    </div>
+                    <div class="space-y-1.5 text-xs">
+                        <p><span class="text-slate-400">Paciente:</span> <strong>${state.name}</strong></p>
+                        <p><span class="text-slate-400">Servicio:</span> <strong>${state.service}</strong></p>
+                        <p><span class="text-slate-400">Fecha y Hora:</span> <strong>${state.date} - ${state.time}</strong></p>
+                        <p><span class="text-slate-400">Teléfono:</span> <strong>${state.phone}</strong></p>
+                    </div>
+                    <a href="${waUrl}" target="_blank" class="mt-4 w-full bg-emerald-500 hover:bg-emerald-600 text-white py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> Enviar por WhatsApp
+                    </a>
+                </div>
+            `;
+            addBotMessage("¡Listo! Tu cita ha quedado registrada con éxito. Aquí tienes tu comprobante digital:", ticketHTML);
+        }
+
+        // Arrancar chat al cargar la página
+        initChat();
+    </script>
 </body>
 </html>
